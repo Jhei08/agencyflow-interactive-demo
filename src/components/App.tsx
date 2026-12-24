@@ -59,7 +59,7 @@ export function App() {
           </nav>
           <div className="tools">
             <a
-              href="https://youtu.be/rV6TRRIABXs"
+              href="https://youtu.be/rV6TRRlABXs"
               target="_blank"
               rel="noopener noreferrer"
               title={c.external}
