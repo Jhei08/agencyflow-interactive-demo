@@ -1,3 +1,20 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/ManropeVariable.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --bg: #151918;
@@ -13,9 +30,14 @@
   --lilac: #c4d1c8;
   --gold: #e5c18b;
   --red: #e49b9b;
+  --display: Manrope, Inter, system-ui, sans-serif;
+  --code: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --label: 0.875rem;
+  --caption: 0.8125rem;
   --pad: clamp(16px, 1.7vw, 24px);
   font:
-    100%/1.5 system-ui,
+    100%/1.5 Inter,
+    system-ui,
     sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -122,11 +144,11 @@ small,
 label,
 dt,
 .pill {
-  font-size: 0.8125rem;
+  font-size: var(--label);
 }
 code,
 pre {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--code);
   color: var(--mint);
   font-size: 0.86rem;
 }
@@ -225,7 +247,7 @@ main {
   background: var(--bg);
   border-radius: 6px;
   padding: 6px 8px 6px 0;
-  font-size: 0.75rem;
+  font-size: var(--caption);
   font-weight: 650;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -444,7 +466,7 @@ label {
 .workflow > small {
   display: block;
   text-align: center;
-  font-size: 0.76rem;
+  font-size: var(--caption);
 }
 .pill,
 .count {
@@ -453,7 +475,7 @@ label {
   border: 1px solid #486653;
   background: #24352c;
   color: var(--mint);
-  font-size: 0.77rem;
+  font-size: var(--caption);
   line-height: 1.4;
   padding: 4px 10px;
   border-radius: 20px;
@@ -520,7 +542,7 @@ label {
   gap: 3px;
   font-weight: 500;
   color: var(--tone);
-  font-size: 0.72rem;
+  font-size: var(--caption);
 }
 .node {
   grid-row: span 2;
@@ -811,7 +833,7 @@ dialog::backdrop {
     justify-content: space-between;
     gap: 6px;
     border-top: 1px solid var(--border);
-    font-size: 0.78rem;
+    font-size: var(--caption);
   }
   .heading {
     align-items: start;
@@ -830,7 +852,7 @@ dialog::backdrop {
   }
   dt {
     display: block;
-    font-size: 0.76rem;
+    font-size: var(--caption);
   }
   dt svg {
     display: block;
@@ -855,7 +877,7 @@ dialog::backdrop {
     gap: 18px;
   }
   .flow li {
-    font-size: 0.76rem;
+    font-size: var(--caption);
     padding: 6px;
   }
   .flow li:not(:last-child)::after {
@@ -865,7 +887,7 @@ dialog::backdrop {
     top: calc(100% + 10px);
   }
   .flow small {
-    font-size: 0.7rem;
+    font-size: var(--caption);
   }
   .scoreBody {
     grid-template-columns: 110px 1fr;
@@ -915,7 +937,7 @@ dialog::backdrop {
     grid-row: span 2;
   }
   .flow small {
-    font-size: 0.75rem;
+    font-size: var(--caption);
   }
   .scoreBody {
     grid-template-columns: 1fr;
@@ -940,7 +962,7 @@ dialog::backdrop {
     flex-wrap: wrap;
   }
   .notice {
-    font-size: 0.68rem;
+    font-size: var(--caption);
   }
   .brand {
     font-size: 1.08rem;
@@ -993,7 +1015,7 @@ dialog::backdrop {
   flex: 1 1 190px;
 }
 .advanced textarea {
-  font-family: monospace;
+  font-family: var(--code);
   resize: vertical;
 }
 .advanced pre {
@@ -1136,4 +1158,18 @@ main:has(.hero) h1 {
   .resources summary {
     width: 38px;
   }
+}
+
+.hero h2,
+.pitch h2,
+.brand,
+.tourBar strong,
+h1 {
+  font-family: var(--display);
+  font-weight: 760;
+}
+dd,
+.dial strong,
+.factors strong {
+  font-variant-numeric: tabular-nums;
 }
