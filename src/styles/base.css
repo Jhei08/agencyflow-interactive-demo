@@ -1,0 +1,68 @@
+body {
+  margin: 0;
+  font: 1.125rem/1.6 system-ui, sans-serif;
+  background: #eff5f4;
+  color: #122e36;
+}
+
+main {
+  width: min(90%, 60rem);
+  margin: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 2rem 0;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  min-width: 48px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: #124d48;
+  color: white;
+}
+
+button:focus-visible {
+  outline: 3px solid #944400;
+  outline-offset: 2px;
+}
+
+section {
+  background: white;
+  border-radius: 1.5rem;
+  padding: clamp(1.25rem, 6vw, 5rem);
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  color: #086450;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+p {
+  max-width: 46ch;
+}
+
+small {
+  display: block;
+  border-top: 1px solid #cfdedb;
+  margin-top: 3rem;
+  padding-top: 1rem;
+}
