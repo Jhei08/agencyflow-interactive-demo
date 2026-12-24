@@ -1,18 +1,18 @@
 :root {
   color-scheme: dark;
-  --bg: #0b111b;
-  --surface: #121d2b;
-  --raised: #192739;
-  --border: #29394c;
-  --control: #738aa3;
-  --mint: #51dfc6;
-  --ink: #f1f5f9;
-  --soft: #abbcd0;
-  --muted: #98aec4;
-  --blue: #90baff;
-  --lilac: #c6a4ff;
-  --gold: #ffd086;
-  --red: #ff9eaa;
+  --bg: #151918;
+  --surface: #202624;
+  --raised: #282f2c;
+  --border: #333c38;
+  --control: #778880;
+  --mint: #a4dec0;
+  --ink: #f0f2ef;
+  --soft: #b7c2bc;
+  --muted: #a7b2ac;
+  --blue: #bacfc9;
+  --lilac: #c4d1c8;
+  --gold: #e5c18b;
+  --red: #e49b9b;
   --pad: clamp(16px, 1.7vw, 24px);
   font:
     100%/1.5 system-ui,
@@ -147,7 +147,7 @@ pre {
   top: 8px;
 }
 header {
-  background: #0e1724;
+  background: #191e1c;
   border-bottom: 1px solid var(--border);
 }
 .bar {
@@ -209,9 +209,9 @@ nav button[aria-current] {
   color: var(--soft);
 }
 button[aria-pressed='true'] {
-  background: #1b3e42;
+  background: #2a4035;
   color: var(--mint);
-  border-color: #51b4a8;
+  border-color: #7eae93;
   box-shadow: inset 0 -2px var(--mint);
 }
 main {
@@ -299,7 +299,7 @@ dt {
   --accent: var(--red);
 }
 .processed {
-  --accent: #7addfa;
+  --accent: #a4dec0;
 }
 dd {
   font-size: 1.65rem;
@@ -332,14 +332,14 @@ dd {
   flex-wrap: wrap;
   gap: 5px 12px;
   padding: 10px 16px;
-  border: 1px solid #295b58;
+  border: 1px solid #486653;
   border-radius: 10px;
-  background: #102c30;
+  background: #23372c;
   margin-bottom: 16px;
 }
 .result > div.error {
-  background: #381f2c;
-  border-color: #854753;
+  background: #372726;
+  border-color: #805653;
 }
 .error,
 .error strong,
@@ -369,8 +369,8 @@ fieldset {
   padding-block: 14px;
 }
 .scenario select {
-  background: #122c33;
-  border-color: #51b4a8;
+  background: #24352c;
+  border-color: #7eae93;
   color: var(--mint);
   font-weight: 650;
 }
@@ -416,13 +416,13 @@ label {
   display: block;
   font-weight: 550;
   margin-bottom: 5px;
-  color: #d2ddeb;
+  color: #d7e1da;
 }
 [aria-invalid='true'] {
   border-color: var(--red);
 }
 .primary {
-  color: #07231f;
+  color: #14251d;
   background: var(--mint);
   border-color: transparent;
   width: 100%;
@@ -431,7 +431,7 @@ label {
   position: relative;
 }
 .primary:hover:not(:disabled) {
-  background: #89f0dd;
+  background: #bee7cf;
 }
 .primary svg:first-child {
   fill: currentColor;
@@ -450,8 +450,8 @@ label {
 .count {
   display: inline-flex;
   width: fit-content;
-  border: 1px solid #2b625e;
-  background: #123433;
+  border: 1px solid #486653;
+  background: #24352c;
   color: var(--mint);
   font-size: 0.77rem;
   line-height: 1.4;
@@ -462,19 +462,19 @@ label {
 }
 .pill.warn {
   color: var(--red);
-  background: #371d27;
-  border-color: #8a4854;
+  background: #372726;
+  border-color: #805653;
 }
 .pill.medium {
   color: var(--gold);
-  background: #382e1e;
-  border-color: #775833;
+  background: #3a3225;
+  border-color: #786446;
 }
 .pill.low,
 .count {
-  background: #1c304d;
+  background: #303b36;
   color: var(--blue);
-  border-color: #355376;
+  border-color: #46564d;
 }
 .flow {
   list-style: none;
@@ -483,9 +483,7 @@ label {
   gap: 24px 32px;
   margin: 16px 0 10px;
   padding: 14px;
-  background-color: #0e1926;
-  background-image: radial-gradient(#263749 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-color: #191e1c;
   border: 1px solid var(--border);
   border-radius: 12px;
 }
@@ -499,7 +497,7 @@ label {
   padding: 10px;
   min-height: 78px;
   background: var(--raised);
-  border: 1px solid #3b5069;
+  border: 1px solid #46564d;
   border-radius: 10px;
   font-size: 0.81rem;
   line-height: 1.3;
@@ -530,17 +528,9 @@ label {
   place-items: center;
   color: var(--blue);
   border-radius: 8px;
-  background: #203656;
+  background: #303b36;
   width: 33px;
   height: 35px;
-}
-.flow li:nth-child(3n + 1) .node {
-  color: #63e7d0;
-  background: #133e41;
-}
-.flow li:nth-child(3n) .node {
-  color: var(--lilac);
-  background: #342b50;
 }
 .flow li:not(:last-child)::after {
   content: '';
@@ -566,11 +556,11 @@ label {
 }
 .flow .completed {
   --tone: var(--mint);
-  border-color: #31786e;
+  border-color: #567460;
 }
 .flow .failed {
   --tone: var(--red);
-  border-color: #b45369;
+  border-color: #ad7975;
 }
 .flow .skipped {
   border-style: dashed;
@@ -703,10 +693,10 @@ td code {
 pre {
   max-height: 26rem;
   border-radius: 10px;
-  background: #090f18;
+  background: #161a18;
   padding: 16px;
   line-height: 1.6;
-  color: #c7e4fa;
+  color: #d7e1da;
 }
 dialog {
   max-width: min(92%, 26rem);
@@ -720,7 +710,7 @@ dialog .line {
   flex-wrap: wrap;
 }
 dialog::backdrop {
-  background: #040912ce;
+  background: #090c0bda;
 }
 .danger {
   color: var(--red);
