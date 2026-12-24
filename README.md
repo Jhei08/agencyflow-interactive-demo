@@ -1,12 +1,12 @@
 # AgencyFlow Interactive Demo
 
-Technical preview with an English and Spanish simulation notice. No lead processing, storage or network integration. Phase 2 verification is blocked. See [quality gates](docs/QUALITY_GATES.md).
+Technical preview with an English and Spanish simulation notice. No lead processing, storage or network integration. See [quality gates](docs/QUALITY_GATES.md) and [private synchronization](docs/SYNC.md).
 
-Vista previa bilingüe con datos exclusivamente sintéticos. No procesa ni guarda prospectos. La verificación sigue pendiente.
+Vista previa bilingüe con datos exclusivamente sintéticos. No procesa ni guarda prospectos. La validación visual y la CI remota siguen pendientes.
 
 ## Local setup
 
-Use Node 26.15.1 and npm 11.21.3. Run commands inside this repository. In PowerShell use `npm.cmd`. The first connected setup must generate and review the missing lockfile with `npm.cmd install --package-lock-only --ignore-scripts`. Review resolved sources and integrity, commit package-lock.json and use `npm.cmd ci` for subsequent clean installations. Run `npm.cmd audit` and `npm.cmd run check`.
+Use Node 26.15.1 and npm 11.21.3. Run commands inside this repository. For a clean installation in PowerShell use `npm.cmd ci` with the committed lockfile. Run `npm.cmd audit` and `npm.cmd run check`.
 
 Use `npm.cmd run <script>` with these scripts.
 
@@ -16,7 +16,7 @@ Use `npm.cmd run <script>` with these scripts.
 - `test` starts Vitest. `test:run` runs once with one worker.
 - `build` checks types and creates dist. `check` runs the required checks in order.
 
-## Direct pins pending installation
+## Direct dependency versions
 
 - react and react-dom 19.3.1
 - @types/react 19.3.4 and @types/react-dom 19.3.0
