@@ -17,6 +17,10 @@ for (const file of await readdir('dist/assets')) {
   assets.set('/assets/' + file, await readFile('dist/assets/' + file));
 }
 assert.equal(assets.size, 3);
+for (const font of ['InterVariable', 'ManropeVariable', 'JetBrainsMono-Regular']) {
+  const file = '/fonts/' + font + '.woff2';
+  assets.set(file, await readFile('dist' + file));
+}
 const channel = env.AGENCYFLOW_BROWSER || 'chrome';
 assert(['chrome', 'msedge'].includes(channel));
 const browser = await chromium.launch({ channel, headless: true, chromiumSandbox: true });
@@ -47,17 +51,35 @@ try {
       requested.add(url.pathname);
       return route.fulfill({
         body,
-        contentType: url.pathname.endsWith('.js')
-          ? 'text/javascript'
-          : url.pathname.endsWith('.css')
-            ? 'text/css'
-            : 'text/html; charset=utf-8',
+        contentType: url.pathname.endsWith('.woff2')
+          ? 'font/woff2'
+          : url.pathname.endsWith('.js')
+            ? 'text/javascript'
+            : url.pathname.endsWith('.css')
+              ? 'text/css'
+              : 'text/html; charset=utf-8',
       });
     });
     await page.goto('https://agencyflow.test/');
     const scenario = page.locator('#scenario');
-    await scenario.waitFor();
+    const go = async (name) => {
+      await page.locator('[data-space="' + name + '"]').click();
+      await page.waitForSelector('[data-space="' + name + '"][aria-current=page]');
+      assert.equal(await page.evaluate(() => globalThis.document.activeElement.id), 'content');
+    };
+    await page.locator('.hero').waitFor();
+    await page.evaluate(() => globalThis.document.fonts.ready);
+    assert.equal(
+      await page.evaluate(
+        () =>
+          globalThis.document.fonts.check('700 24px Manrope') &&
+          globalThis.document.fonts.check('400 16px Inter'),
+      ),
+      true,
+    );
+
     if (env.PROFILE) {
+      await go('simulator');
       await profile(page);
       continue;
     }
@@ -86,11 +108,47 @@ try {
       );
     }
     await capture('en-start');
+    assert(!requested.has('/fonts/JetBrainsMono-Regular.woff2'));
+    const resources = page.locator('.resources summary');
+    await resources.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('.resources a').first().waitFor();
+    await page.keyboard.press('Escape');
+    assert(await resources.evaluate((el) => el === globalThis.document.activeElement));
     await page.getByRole('button', { name: 'ES', exact: true }).click();
     await page.waitForSelector('html[lang="es"]');
     assert.equal(await page.locator('h1').innerText(), 'Gestión de prospectos');
+    await capture('es-home');
+    await page.locator('.explore').click();
+    await scenario.waitFor();
+    if (width === 1440) await page.emulateMedia({ reducedMotion: 'no-preference' });
     await send(201, 1);
+    if (width === 1440) {
+      await page.waitForFunction(() =>
+        globalThis.document
+          .querySelector('.flow')
+          .getAnimations({ subtree: true })
+          .some((a) => a.animationName === 'visit'),
+      );
+      await page.screenshot({ path: out + '/1440-workflow-running.png' });
+      await go('lab');
+      assert.equal(
+        await page.locator('.flow').evaluate((el) => el.getAnimations({ subtree: true }).length),
+        0,
+      );
+      await go('simulator');
+      assert.equal(
+        await page.locator('.flow').evaluate((el) => el.getAnimations({ subtree: true }).length),
+        0,
+      );
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+    }
     await capture('es-created');
+    await page.locator('.detailsLink').click();
+    await page.waitForSelector('#inspector:focus');
+    await go('simulator');
+
+    await go('home');
     const tour = page.locator('.tour');
     const launch = page.locator('.launch .startTour');
     await launch.click();
@@ -162,10 +220,11 @@ try {
     assert(await launch.evaluate((el) => el === globalThis.document.activeElement));
 
     assert.deepEqual(await stats(), ['1', '1', '1', '0', '0', '0']);
+    await go('simulator');
     await page.locator('.records tbody button').click();
     await page.locator('.records .stageInfo').waitFor();
     await page.locator('.records tbody button').click();
-    await page.locator('summary').click();
+    await page.locator('.score summary').click();
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await page.waitForSelector('html[lang="en"]');
     await scenario.selectOption('invalid');
@@ -186,9 +245,26 @@ try {
       assert.equal(await page.locator('.flow li').nth(7).getAttribute('class'), 'skipped');
     }
     assert.deepEqual(await stats(), ['4', '4', '8', '1', '1', '2']);
+    await go('lab');
     await page.getByRole('button', { name: 'Trace', exact: true }).click();
     assert((await page.locator('#inspector pre').textContent()).includes('skipped'));
     await capture('en-conflict');
+    const raw = page.locator('#api textarea');
+    await raw.fill('{');
+    await page.locator('#api .primary').click();
+    await page
+      .locator('#inspector')
+      .getByText(/HTTP 422/)
+      .waitFor();
+    await go('simulator');
+    await go('lab');
+    assert.equal(await raw.inputValue(), '{');
+    await page.locator('#api button[type=button]').click();
+    await page.locator('#api select').last().selectOption('storage');
+    await page.locator('#api .primary').click();
+    await page.locator('#inspector pre').filter({ hasText: 'STORAGE_ERROR' }).waitFor();
+    await capture('lab');
+    await go('simulator');
     await page.locator('.records select').first().selectOption('low');
     assert.equal(await page.locator('tbody tr').count(), 0);
     await page.locator('.reset').click();
@@ -198,6 +274,22 @@ try {
     await page.locator('dialog .danger').click();
     assert.deepEqual(await stats(), ['0', '0', '0', '0', '0', '0']);
     assert.equal(await page.evaluate(() => globalThis.document.activeElement?.id), 'scenario');
+    if (width === 1440) {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await send(201, 1);
+      await page.waitForFunction(() =>
+        globalThis.document
+          .querySelector('.flow')
+          .getAnimations({ subtree: true })
+          .some((a) => a.animationName === 'visit'),
+      );
+      await page.locator('.reset').click();
+      await page.locator('dialog .danger').click();
+      assert.equal(
+        await page.locator('.flow').evaluate((el) => el.getAnimations({ subtree: true }).length),
+        0,
+      );
+    }
     assert.deepEqual(requested, new Set(assets.keys()));
     assert.deepEqual(failures, []);
     globalThis.console.log(width + 'px passed, ' + channel + ', assets ' + requested.size);

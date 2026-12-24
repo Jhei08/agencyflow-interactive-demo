@@ -6,6 +6,10 @@ export async function profile(page) {
     for (const e of value) if (Object.hasOwn(counts, e.name)) counts[e.name]++;
   });
   await page.evaluate(() => globalThis.document.fonts.ready);
+  // Let navigation hover and focus transitions settle before measuring the workflow.
+  await page.waitForFunction(() =>
+    globalThis.document.getAnimations().every((a) => a.playState !== 'running'),
+  );
   await cdp.send('Tracing.start', {
     categories: 'devtools.timeline,disabled-by-default-devtools.timeline.frame',
     transferMode: 'ReportEvents',
@@ -37,4 +41,6 @@ export async function profile(page) {
   await done;
   globalThis.console.log({ sample, counts });
   await cdp.detach();
+  if (sample.status !== 'HTTP 201' || sample.idleAfter || sample.idleBefore)
+    throw new Error('Unexpected workflow or idle state');
 }

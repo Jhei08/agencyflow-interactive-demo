@@ -18,6 +18,7 @@ function clientAvailable() {
 const noSubscription = () => () => {};
 export function App() {
   const [space, setSpace] = useState<'home' | 'simulator' | 'lab'>('home');
+  // Returning to the workspace must not replay a previously completed trace.
   const [baseline, setBaseline] = useState(0);
   const menu = useRef<HTMLDetailsElement>(null);
   const target = useRef<string | null>(null);
@@ -40,6 +41,7 @@ export function App() {
   function clear() {
     if (state.busy) return;
     session.reset();
+    setBaseline(0);
     reset((n) => n + 1);
     dialog.current?.close();
     document.getElementById(space === 'lab' ? 'content' : 'scenario')?.focus();
