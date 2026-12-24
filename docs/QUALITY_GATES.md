@@ -1,5 +1,7 @@
 # Quality gates / Controles
 
+For the current UI see [Phase 4 checks](PHASE4.md). The earlier browser and remote evidence below belongs to prior versions.
+
 Run npm ci with a reviewed lockfile, then npm run check. Each step stops on failure in this order.
 
 1. TypeScript
