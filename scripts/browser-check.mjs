@@ -1,3 +1,4 @@
+import { profile } from './profile.mjs';
 // Optional owner check. Playwright is installed separately inside the ignored tool directory.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -20,10 +21,10 @@ const channel = env.AGENCYFLOW_BROWSER || 'chrome';
 assert(['chrome', 'msedge'].includes(channel));
 const browser = await chromium.launch({ channel, headless: true, chromiumSandbox: true });
 try {
-  for (const width of [320, 375, 768, 1024, 1440, 1920]) {
+  for (const width of env.PROFILE ? [1440] : [320, 375, 768, 1024, 1440, 1920]) {
     const page = await browser.newPage({
       viewport: { width, height: width === 1920 ? 1080 : 900 },
-      reducedMotion: 'reduce',
+      reducedMotion: env.PROFILE ? 'no-preference' : 'reduce',
       serviceWorkers: 'block',
     });
     page.setDefaultTimeout(6000);
@@ -56,6 +57,10 @@ try {
     await page.goto('https://agencyflow.test/');
     const scenario = page.locator('#scenario');
     await scenario.waitFor();
+    if (env.PROFILE) {
+      await profile(page);
+      continue;
+    }
     const stats = () => page.locator('dd').allTextContents();
     assert.deepEqual(await stats(), ['0', '0', '0', '0', '0', '0']);
     async function capture(label) {

@@ -624,7 +624,6 @@ details ul {
 .dial circle + circle {
   stroke: var(--mint);
   stroke-linecap: round;
-  transition: stroke-dashoffset 0.4s;
 }
 .dial strong {
   font-size: 2rem;

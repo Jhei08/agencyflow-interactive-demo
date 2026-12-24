@@ -279,7 +279,7 @@ dialog.studio {
 @media (prefers-reduced-motion: no-preference) {
   .story,
   .letter {
-    animation: enter var(--scene-time) var(--ease) both;
+    animation: enter var(--scene-time) var(--ease) backwards;
   }
   .letter {
     animation-delay: var(--normal);
@@ -348,7 +348,14 @@ tbody tr:is(:hover, :focus-within) {
   background: var(--raised);
 }
 @media (prefers-reduced-motion: no-preference) {
-  main[data-motion='true'] .flow :is(li.completed, li.failed) {
+  main[data-motion='true'] .flow :is(li.completed, li.failed)::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--tone);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
     animation: visit var(--flow-time) var(--ease) backwards;
     animation-delay: calc(var(--step) * var(--flow-time));
   }
@@ -358,22 +365,26 @@ tbody tr:is(:hover, :focus-within) {
   }
   @keyframes transfer {
     0%,
-    50% {
-      opacity: 0.24;
-      clip-path: inset(43% 100% 43% 0);
+    45% {
+      opacity: 0.3;
     }
-    90% {
-      clip-path: inset(43% 0 43% 0);
+    75% {
+      opacity: 1;
     }
   }
   @keyframes visit {
     0% {
-      border-color: var(--border);
+      opacity: 0;
+      transform: scale(0.97);
     }
-    40% {
-      transform: translateY(-3px);
-      border-color: var(--tone);
-      box-shadow: 0 0 0 2px var(--tone);
+    32%,
+    63% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.025);
     }
   }
   [data-scored='true'] .dial circle + circle {
@@ -387,7 +398,6 @@ tbody tr:is(:hover, :focus-within) {
   [data-scored='true'] :is(.factors div, .dial strong, .pill),
   .result > div,
   .stageInfo,
-  .scenario p,
   .inspector pre,
   .compare {
     animation: enter var(--entry) var(--ease) both;
@@ -412,6 +422,7 @@ tbody tr:is(:hover, :focus-within) {
   }
 }
 main[data-motion='false'] *,
+main[data-motion='false'] *::before,
 main[data-motion='false'] *::after {
   animation: none !important;
   transition: none !important;
