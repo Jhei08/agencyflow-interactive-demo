@@ -1,8 +1,8 @@
 # AgencyFlow Interactive Demo
 
-The English and Spanish preview screen has no lead processing, storage or network integration. See [quality gates](docs/QUALITY_GATES.md) and [private synchronization](docs/BRANCHES.md).
+Select **Qualified lead**, run the simulation and run it again. The first request creates one synthetic record. The second returns that record. Check the score factors, trace and HTTP response. Try **Key conflict** to compare two different requests under one key. Session counters start at zero.
 
-The browser preview remains unchanged. Phase 3 adds a separate TypeScript engine used by tests. Use synthetic inputs only. In a secure context with Web Crypto, create one MemoryLeadStore per session and await each operation before starting the next.
+The bilingual UI calls the TypeScript engine in a secure browser context with Web Crypto. Use synthetic inputs only. The tab holds records temporarily. Reset or reload to clear them. No live workflow, customer system or spreadsheet is involved. External links open the original public portfolio or video on demand. See [verification and synchronization](docs/PHASE4.md).
 
 ```ts
 import { simulateLead } from './src/application/simulateLead';
@@ -18,9 +18,7 @@ const replay = await simulateLead(request, store);
 store.reset();
 ```
 
-El motor de Fase 3 simula solicitudes secuenciales en memoria. La interfaz aún no lo invoca. Consultar la [matriz de paridad](docs/DOMAIN_PARITY.md) y el [procedimiento de sincronización de ambas ramas](docs/BRANCHES.md).
-
-Vista previa bilingüe con datos exclusivamente sintéticos. El propietario verificó ambos idiomas y la CI de la fundación en a012c94.
+Selecciona ES, ejecuta el prospecto cualificado y reenvíalo. Verás dos solicitudes y un único registro. Los escenarios de duplicado, repetición y conflicto requieren crear el original y enviar una segunda solicitud. Revisa el inspector y la [matriz de paridad](docs/DOMAIN_PARITY.md). Las pruebas visuales de la fundación no validan esta nueva interfaz.
 
 ## Local setup
 
