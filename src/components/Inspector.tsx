@@ -63,7 +63,7 @@ export function Inspector({ state, c, id = 'inspector' }: View & { id?: string }
               <span aria-live="polite">{c[feedback]}</span>
             </button>
           </div>
-          <pre tabIndex={0} aria-label={c[tab]}>
+          <pre key={tab} tabIndex={0} aria-label={c[tab]}>
             {json}
           </pre>
           <small>{c.memory}</small>

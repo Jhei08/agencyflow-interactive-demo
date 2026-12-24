@@ -2,6 +2,19 @@ export const initialLocale = 'en';
 export type Locale = 'en' | 'es';
 const english = {
   language: 'Language',
+  receivePurpose: 'Collect the enquiry. The JSON editor checks syntax before validation.',
+  validationPurpose: 'Keep contact details usable. Check fields and normalize spacing and email.',
+  scoringPurpose: 'Prioritize follow-up. Apply the budget tier and three additional factors.',
+  fingerprintPurpose: 'Recognize unchanged content. SHA-256 identifies the normalized payload.',
+  lookupPurpose: 'Check previous enquiries. Read a snapshot of session records.',
+  idempotencyPurpose: 'Handle retries. Compare the key and fingerprint with the original request.',
+  deduplicationPurpose: 'Avoid a second record. Compare normalized email and service.',
+  storagePurpose: 'Keep the lead available for follow-up. Append one row in memory.',
+  responsePurpose: 'Explain the outcome. Return the simulated HTTP status and available body.',
+  noKey: 'No idempotency key was supplied.',
+  stopped: 'Stopped at',
+  motionOff: 'Skip motion',
+  motionOn: 'Enable motion',
   tour: 'Guided demo',
   explore: 'Try the simulator',
   studio: 'Presentation',
@@ -191,6 +204,22 @@ export const messages: Record<Locale, Copy> = {
   en: english,
   es: {
     language: 'Idioma',
+    receivePurpose: 'Recibir la consulta. El editor comprueba la sintaxis JSON antes de validar.',
+    validationPurpose:
+      'Obtener datos útiles. Se revisan los campos y se normalizan espacios y correo.',
+    scoringPurpose:
+      'Priorizar el seguimiento. Se aplica el tramo de presupuesto y tres factores adicionales.',
+    fingerprintPurpose: 'Reconocer datos sin cambios. SHA-256 identifica el contenido normalizado.',
+    lookupPurpose: 'Consultar solicitudes previas. Se leen los registros de la sesión en memoria.',
+    idempotencyPurpose: 'Gestionar reenvíos. Se comparan clave y huella con la solicitud original.',
+    deduplicationPurpose: 'Evitar otro registro. Se comparan el correo y el servicio normalizados.',
+    storagePurpose: 'Preparar el seguimiento. Se añade una fila en memoria.',
+    responsePurpose:
+      'Comunicar el resultado. Se presenta el estado HTTP simulado y el cuerpo disponible.',
+    noKey: 'No se proporcionó una clave de idempotencia.',
+    stopped: 'Se detuvo en',
+    motionOff: 'Omitir movimiento',
+    motionOn: 'Activar movimiento',
     tour: 'Demostración guiada',
     explore: 'Probar el simulador',
     studio: 'Presentación',

@@ -1,4 +1,5 @@
-import { stages, stageStatus } from '../application/session';
+import { useState, type CSSProperties } from 'react';
+import { stages, stageStatus, type Stage } from '../application/session';
 import { rules } from '../domain/scoring';
 import type { SimulationResult } from '../application/contracts';
 import type { Copy } from '../i18n/messages';
@@ -19,7 +20,7 @@ export function Score({ state, c }: View) {
         <Icon name="score" />
         {c.scoreTitle}
       </h2>
-      <div className="scoreBody">
+      <div className="scoreBody" data-scored={!!scored}>
         <div className="dial">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle cx="60" cy="60" r="52" />
@@ -77,6 +78,9 @@ export function Score({ state, c }: View) {
 
 export function Workflow({ state, c, diagramOnly = false }: View & { diagramOnly?: boolean }) {
   const { attempt, busy } = state;
+  const [selected, select] = useState<Stage>();
+  const path = motionPath(state);
+
   const result = attempt?.result;
   return (
     <div className="visuals">
@@ -104,10 +108,20 @@ export function Workflow({ state, c, diagramOnly = false }: View & { diagramOnly
           </span>
         </div>
         <ol className="flow" key={state.processed}>
-          {stages.map((stage, i) => {
+          {stages.map((stage) => {
             const status = stageStatus(stage, state);
             return (
-              <li key={stage} className={status} style={{ animationDelay: i * 55 + 'ms' }}>
+              <li
+                key={stage}
+                className={status}
+                style={{ '--step': path.indexOf(stage) } as CSSProperties}
+              >
+                <button
+                  className="stageButton"
+                  aria-expanded={selected === stage}
+                  aria-label={c[stage] + ' · ' + c[status]}
+                  onClick={() => select(selected === stage ? undefined : stage)}
+                />
                 <span className="node">
                   <Icon name={stage} size={20} />
                 </span>
@@ -120,9 +134,88 @@ export function Workflow({ state, c, diagramOnly = false }: View & { diagramOnly
             );
           })}
         </ol>
-        <small>{c.traceNote}</small>
+        <small>
+          {c.traceNote} {c.inspectStage}
+        </small>
+        {selected && <StageDetails state={state} c={c} stage={selected} />}
       </section>
       {!diagramOnly && <Score key={state.processed} state={state} c={c} />}
     </div>
+  );
+}
+
+export function motionPath(state: View['state']) {
+  return stages.filter((stage) => {
+    const status = stageStatus(stage, state);
+    return status === 'completed' || status === 'failed';
+  });
+}
+
+export function StageDetails({ state, c, stage }: View & { stage: Stage }) {
+  const status = stageStatus(stage, state);
+  const attempt = state.attempt;
+  const result = attempt?.result;
+  const failed = stages
+    .slice(0, stages.indexOf(stage))
+    .find((s) => stageStatus(s, state) === 'failed');
+  const request = attempt?.request;
+  const key = request && ('raw' in request ? request.key : request.idempotencyKey);
+  const response = result?.response;
+  const row = state.records.find((r) => r.request_id === response?.request_id);
+  const input =
+    stage === 'receive' || (stage === 'validation' && !attempt?.rejection)
+      ? request
+      : stage === 'idempotency'
+        ? key || undefined
+        : undefined;
+  const output =
+    stage === 'response'
+      ? result
+        ? { httpStatus: result.httpStatus, response }
+        : attempt?.rejection
+      : stage === 'scoring' && result && 'breakdown' in result
+        ? result.breakdown
+        : stage === 'fingerprint'
+          ? row?.payload_hash
+          : stage === 'storage'
+            ? row
+            : stage === 'validation' && result?.httpStatus === 400
+              ? result.response.details
+              : undefined;
+  const reason = attempt?.rejection ? c.malformed : result ? outcome(result, c) : c.unavailable;
+  return (
+    <section className="stageInfo" aria-label={c.stageInfo}>
+      <h3>
+        {c[stage]} · {c[status]}
+      </h3>
+      <p>{c[`${stage}Purpose`]}</p>
+      {status === 'failed' && <p className="error">{reason}</p>}
+      {status === 'skipped' && (
+        <p>
+          {failed
+            ? c.stopped + ' ' + c[failed] + ' · ' + reason
+            : stage === 'idempotency' && !key
+              ? c.noKey
+              : result?.httpStatus === 200
+                ? c.replayed
+                : c.whySkip}
+        </p>
+      )}
+      {(
+        [
+          [c.input, input],
+          [c.output, output],
+        ] as const
+      ).map(([label, value]) => (
+        <div key={label}>
+          <b>{label}</b>
+          {value === undefined ? (
+            <p>{c.missing}</p>
+          ) : (
+            <pre tabIndex={0}>{JSON.stringify(value, null, 2)}</pre>
+          )}
+        </div>
+      ))}
+    </section>
   );
 }

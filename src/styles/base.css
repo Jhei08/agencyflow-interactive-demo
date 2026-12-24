@@ -74,9 +74,9 @@ a {
   justify-content: center;
   font-weight: 600;
   transition:
-    background 0.16s,
-    color 0.16s,
-    border-color 0.16s;
+    background var(--micro),
+    color var(--micro),
+    border-color var(--micro);
 }
 button {
   padding: 8px 14px;
@@ -983,20 +983,10 @@ dialog::backdrop {
     margin: 0;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .flow .completed,
-  .flow .failed {
-    animation: reveal 0.32s ease-out;
-  }
-  @keyframes reveal {
-    50% {
-      transform: translateY(-2px);
-      background: #224151;
-    }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }

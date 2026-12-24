@@ -30,9 +30,15 @@ export async function prepareTour(cancel: AbortSignal) {
 }
 export type Tour = Awaited<ReturnType<typeof prepareTour>>;
 
-export function scheduleScene(scene: Scene, speed: number, advance: (next: Scene) => void) {
+export const sceneDuration = 12000;
+export function scheduleScene(
+  scene: Scene,
+  speed: number,
+  advance: (next: Scene) => void,
+  remaining = sceneDuration,
+) {
   const next = scenes[scenes.indexOf(scene) + 1];
   if (!next) return () => {};
-  const timer = setTimeout(() => advance(next), 12000 / speed);
+  const timer = setTimeout(() => advance(next), remaining / speed);
   return () => clearTimeout(timer);
 }

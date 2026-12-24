@@ -268,13 +268,11 @@ dialog.studio {
     background: var(--bg);
     z-index: 2;
   }
-  .tour {
-    scroll-padding-bottom: 140px;
-  }
+
   .launch {
     gap: 8px 18px;
   }
-  .launch button {
+  .launch > .startTour {
     width: 100%;
   }
 }
@@ -291,5 +289,230 @@ dialog.studio {
       opacity: 0;
       transform: translateY(10px);
     }
+  }
+}
+
+.launch .motionControl {
+  margin-left: auto;
+}
+.motionControl {
+  font-size: 0.88rem;
+  background: transparent;
+  color: var(--soft);
+}
+.stageButton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: inherit;
+}
+.stageButton[aria-expanded='true'] {
+  border-color: var(--mint);
+}
+.stageButton:focus-visible,
+.tour button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+.stageInfo {
+  margin-top: var(--space);
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.stageInfo p {
+  margin: var(--space) 0;
+}
+.stageInfo pre {
+  white-space: pre-wrap;
+  max-height: 14rem;
+}
+.flow .skipped .node {
+  background: transparent;
+  color: var(--muted);
+}
+.flow li:has(+ .skipped)::after {
+  background: var(--muted);
+}
+.result [data-code='200'] {
+  color: var(--blue);
+}
+.result [data-code='409'] {
+  color: var(--gold);
+}
+.result [data-code='500'] {
+  border-color: var(--red);
+}
+tbody tr:is(:hover, :focus-within) {
+  background: var(--raised);
+}
+@media (prefers-reduced-motion: no-preference) {
+  main[data-motion='true'] .flow :is(li.completed, li.failed) {
+    animation: visit var(--flow-time) var(--ease) backwards;
+    animation-delay: calc(var(--step) * var(--flow-time));
+  }
+  main[data-motion='true'] .flow li.completed:has(+ :is(.completed, .failed))::after {
+    animation: transfer var(--flow-time) var(--ease) backwards;
+    animation-delay: calc(var(--step) * var(--flow-time));
+  }
+  @keyframes transfer {
+    0%,
+    50% {
+      opacity: 0.24;
+      clip-path: inset(43% 100% 43% 0);
+    }
+    90% {
+      clip-path: inset(43% 0 43% 0);
+    }
+  }
+  @keyframes visit {
+    0% {
+      border-color: var(--border);
+    }
+    40% {
+      transform: translateY(-3px);
+      border-color: var(--tone);
+      box-shadow: 0 0 0 2px var(--tone);
+    }
+  }
+  [data-scored='true'] .dial circle + circle {
+    animation: fillScore var(--score-time) var(--ease) both;
+  }
+  @keyframes fillScore {
+    from {
+      stroke-dashoffset: 100;
+    }
+  }
+  [data-scored='true'] :is(.factors div, .dial strong, .pill),
+  .result > div,
+  .stageInfo,
+  .scenario p,
+  .inspector pre,
+  .compare {
+    animation: enter var(--entry) var(--ease) both;
+  }
+  [data-scored='true'] .factors div:nth-child(2) {
+    animation-delay: var(--micro);
+  }
+  [data-scored='true'] .factors div:nth-child(3) {
+    animation-delay: 300ms;
+  }
+  [data-scored='true'] .factors div:nth-child(4) {
+    animation-delay: 450ms;
+  }
+  [data-scored='true'] .dial strong {
+    animation-delay: 540ms;
+  }
+  [data-scored='true'] .pill {
+    animation-delay: 680ms;
+  }
+  button:active:not(:disabled, .stageButton) {
+    transform: translateY(1px);
+  }
+}
+main[data-motion='false'] *,
+main[data-motion='false'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motionControl {
+    display: none;
+  }
+}
+
+.tour .motionControl {
+  margin-left: 0;
+}
+@media (max-width: 600px) {
+  .transport {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 5px;
+  }
+  .transport button:first-of-type {
+    grid-column: 1;
+  }
+  .transport button:nth-of-type(2) {
+    grid-column: 2/-1;
+  }
+  .transport button:last-of-type {
+    font-size: 0.82rem;
+    padding: 4px;
+  }
+  .transport select {
+    padding-inline: 4px;
+    max-width: 70px;
+  }
+  .transport button:last-of-type svg {
+    display: none;
+  }
+  .tourBar small {
+    font-size: 0.8rem;
+  }
+}
+
+.compactNotice {
+  display: none;
+}
+.records button[aria-pressed='true'] {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.stageButton:focus-visible {
+  outline-offset: 2px;
+}
+.node svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+@media (max-width: 600px) {
+  .transport .compactNotice {
+    display: block;
+    grid-column: 1/-1;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .tour {
+    scroll-padding-bottom: 160px;
+  }
+}
+@media (max-width: 420px) {
+  .normalize {
+    grid-template-columns: 1fr;
+  }
+  .normalize b:nth-child(2) {
+    grid-row: 4;
+  }
+  .normalize span:nth-child(5) {
+    grid-row: 3;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workbench .scoreBody[data-scored='true'] {
+    animation: enter var(--entry) var(--ease) calc(2 * var(--flow-time)) backwards;
+  }
+  .workbench [data-scored='true'] .dial circle + circle {
+    animation-delay: calc(2 * var(--flow-time));
+  }
+  .workbench [data-scored='true'] :is(.dial strong, .pill, .factors div) {
+    animation-delay: calc(2 * var(--flow-time) + var(--offset, 0ms));
+  }
+  .workbench .factors div:nth-child(2) {
+    --offset: 150ms;
+  }
+  .workbench .factors div:nth-child(3) {
+    --offset: 300ms;
+  }
+  .workbench .factors div:nth-child(4) {
+    --offset: 450ms;
+  }
+  .workbench .dial strong {
+    --offset: 540ms;
+  }
+  .workbench .scoreBody .pill {
+    --offset: 680ms;
   }
 }

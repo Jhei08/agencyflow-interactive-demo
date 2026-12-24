@@ -17,6 +17,7 @@ function clientAvailable() {
 }
 const noSubscription = () => () => {};
 export function App() {
+  const [motion, setMotion] = useState(true);
   const [locale, change] = useState<Locale>(initialLocale);
   const [session] = useState(() => new Session());
   const state = useSyncExternalStore(session.subscribe, session.snapshot, session.snapshot);
@@ -96,7 +97,7 @@ export function App() {
           </div>
         </div>
       </header>
-      <main className="wrap" lang={locale}>
+      <main data-motion={motion} className="wrap" lang={locale}>
         <div className="notice">
           <i />
           {c.notice}
@@ -115,7 +116,7 @@ export function App() {
         <p className="intro">{c.intro}</p>
         {ready ? (
           <>
-            <TourLauncher c={c} />
+            <TourLauncher c={c} motion={motion} toggleMotion={() => setMotion(!motion)} />
             <dl aria-label={c.stats} className="stats">
               {(['stored', 'high', 'processed', 'duplicates', 'replays', 'errors'] as const).map(
                 (key) => (
@@ -140,6 +141,7 @@ export function App() {
                 {state.attempt ? (
                   <div
                     key={state.attempt.id + String(state.busy)}
+                    data-code={result?.httpStatus ?? state.attempt.rejection}
                     className={
                       result?.response.status === 'error' || (!state.busy && !result) ? 'error' : ''
                     }

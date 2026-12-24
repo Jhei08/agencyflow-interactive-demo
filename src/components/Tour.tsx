@@ -4,17 +4,26 @@ import {
   prepareTour,
   scenes,
   scheduleScene,
+  sceneDuration,
   type Scene,
   type Tour,
 } from '../application/tour';
-import type { Copy } from '../i18n/messages';
+import { display, type Copy } from '../i18n/messages';
 import { Icon } from './Icon';
 import { Inspector } from './Inspector';
 import { Score, Workflow, outcome } from './Workflow';
 import '../styles/tour.css';
 
 type Labels = { c: Copy };
-export function TourLauncher({ c }: Labels) {
+type Motion = { motion: boolean; toggleMotion: () => void };
+function MotionToggle({ motion, toggleMotion, c }: Labels & Motion) {
+  return (
+    <button className="motionControl" onClick={toggleMotion}>
+      {motion ? c.motionOff : c.motionOn}
+    </button>
+  );
+}
+export function TourLauncher({ c, motion, toggleMotion }: Labels & Motion) {
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, set] = useState(false);
   return (
@@ -29,8 +38,11 @@ export function TourLauncher({ c }: Labels) {
         {c.playground}
       </a>
       <a href="#history">{c.history}</a>
+      <MotionToggle c={c} motion={motion} toggleMotion={toggleMotion} />
       {open && (
         <Studio
+          motion={motion}
+          toggleMotion={toggleMotion}
           c={c}
           leave={() => {
             set(false);
@@ -41,7 +53,7 @@ export function TourLauncher({ c }: Labels) {
     </div>
   );
 }
-function Studio({ c, leave }: Labels & { leave: () => void }) {
+function Studio({ c, leave, motion, toggleMotion }: Labels & Motion & { leave: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [wide, expand] = useState(false);
   const [full, setFull] = useState(false);
@@ -64,6 +76,10 @@ function Studio({ c, leave }: Labels & { leave: () => void }) {
         void document.exitFullscreen().catch(() => {});
     };
   }, []);
+  function close() {
+    dialog.current?.close();
+    leave();
+  }
   async function fullscreen() {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
@@ -84,7 +100,7 @@ function Studio({ c, leave }: Labels & { leave: () => void }) {
       onCancel={(e) => {
         e.preventDefault();
         if (wide) expand(false);
-        else leave();
+        else close();
       }}
     >
       <div className="tourBar">
@@ -96,7 +112,8 @@ function Studio({ c, leave }: Labels & { leave: () => void }) {
           {c.studio}
         </button>
         <button onClick={() => void fullscreen()}>{full ? c.windowed : c.full}</button>
-        <button onClick={leave}>{c.exit} ×</button>
+        <MotionToggle c={c} motion={motion} toggleMotion={toggleMotion} />
+        <button onClick={close}>{c.exit} ×</button>
       </div>
       {failed && <p role="status">{c.noFull}</p>}
       <Story key={version} c={c} restart={() => reset((v) => v + 1)} />
@@ -107,6 +124,7 @@ function Story({ c, restart }: Labels & { restart: () => void }) {
   const [data, load] = useState<Tour>();
   const [failed, fail] = useState(false);
   const [scene, setScene] = useState<Scene>('inbox');
+  const clock = useRef({ scene, remaining: sceneDuration });
   const [playing, play] = useState(false);
   const [speed, setSpeed] = useState(1);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -130,14 +148,31 @@ function Story({ c, restart }: Labels & { restart: () => void }) {
     return () => controller.abort();
   }, []);
   useEffect(() => {
+    if (clock.current.scene !== scene) clock.current = { scene, remaining: sceneDuration };
     if (!playing) return undefined;
-    return scheduleScene(scene, speed, (next) => {
-      setScene(next);
-      if (next === 'follow') play(false);
-    });
+    const start = performance.now();
+    const cancel = scheduleScene(
+      scene,
+      speed,
+      (next) => {
+        setScene(next);
+        if (next === 'follow') play(false);
+      },
+      clock.current.remaining,
+    );
+    return () => {
+      cancel();
+      clock.current.remaining = Math.max(
+        0,
+        clock.current.remaining - (performance.now() - start) * speed,
+      );
+    };
   }, [playing, scene, speed]);
   useEffect(() => {
-    if (!document.activeElement?.closest('.transport,.steps,.tourBar'))
+    if (
+      document.activeElement?.matches(':disabled') ||
+      !document.activeElement?.closest('.transport,.steps,.tourBar')
+    )
       heading.current?.focus({ preventScroll: true });
     heading.current?.closest('dialog')?.scrollTo(0, 0);
   }, [scene, data]);
@@ -183,7 +218,13 @@ function Story({ c, restart }: Labels & { restart: () => void }) {
           </button>
         ))}
       </div>
-      <div className="story" key={scene}>
+      <div
+        className="story"
+        key={scene}
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest('button, summary')) play(false);
+        }}
+      >
         <div className="pitch">
           <small>
             {c.scene} 0{index + 1} / 05
@@ -196,6 +237,7 @@ function Story({ c, restart }: Labels & { restart: () => void }) {
         <SceneView scene={scene} data={data} c={c} pause={() => play(false)} />
       </div>
       <div className="transport">
+        <small className="compactNotice">{c.notice}</small>
         <button disabled={!index} onClick={() => go(scenes[index - 1])}>
           ← {c.back}
         </button>
@@ -249,7 +291,7 @@ function SceneView({
           </small>
           <h3>{row.name}</h3>
           <span>{inquiry.email}</span>
-          <blockquote>{row.message}</blockquote>
+          <blockquote>{display(row.message, c)}</blockquote>
           <b>
             {row.company} · {row.service} · {c.budget} {row.budget}
           </b>
@@ -258,7 +300,7 @@ function SceneView({
         <>
           {scene === 'clean' && (
             <>
-              <div className="compare">
+              <div className="compare normalize" key={String(invalid)}>
                 <b>{c.before}</b>
                 <b>{invalid ? c.failed : c.after}</b>
                 <span>{inquiry.name}</span>
@@ -294,7 +336,7 @@ function SceneView({
                 ))}
               </div>
               <p>{c[`${kind}Help`]}</p>
-              <div className="compare">
+              <div className="compare" key={kind}>
                 {[data.created, state].map((s, i) => (
                   <div key={s.processed}>
                     <small>{i ? c.secondRequest : c.firstRequest}</small>
