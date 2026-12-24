@@ -25,3 +25,7 @@ Phase 1 audited Lead Management v0.3. The portfolio reference workflow.sanitized
 ## Increment 5.1
 
 Both forms use Session.run. See [ADR 004](adr/004-advanced-simulation.md) for the simulated HTTP boundary, failure adapter and history. The inspector shows the latest submitted request. Historical selection is independent of the active draft and workflow.
+
+## Increment 5.2
+
+TourLauncher keeps the workspace mounted. Studio owns the native dialog and fullscreen lifecycle. Story controls scene selection and timing. SceneView consumes snapshots from application/tour and reuses Score, Workflow and Inspector. See [ADR 005](adr/005-presentation.md).

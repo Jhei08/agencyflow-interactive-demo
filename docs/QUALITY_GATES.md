@@ -1,6 +1,24 @@
 # Quality gates / Controles
 
-For the current UI see [Phase 4 checks](PHASE4.md). The earlier browser and remote evidence below belongs to prior versions.
+For the original interactive workspace see [Phase 4 checks](PHASE4.md). The earlier browser and remote evidence below belongs to prior versions.
+
+## Increment 5.2 browser review
+
+Use the existing isolated Playwright installation in .npm-cache/browser and installed Chrome. The script routes requests to the compiled HTML, CSS and JavaScript in memory and rejects other requests. Run from the repository in PowerShell.
+
+```powershell
+npm.cmd run check
+if ($LASTEXITCODE) { throw 'Local check failed' }
+node scripts/browser-check.mjs
+if ($LASTEXITCODE) { throw 'Browser check failed' }
+Get-ChildItem test-results/experience/*-scene-*.png
+```
+
+Scene captures use zero-based indices 0–4. Local headless Chrome passed 320, 375, 768, 1024, 1440 and 1920 px. The script checks dialog overflow, navigation, reset, validation, conflict, scoring details, Escape, restored focus and workspace regressions. It checks reduced motion, playback and motion suppression at 1440 and fullscreen entry and exit at 1920 × 1080. Inspect captures for typography and visual hierarchy. They use reduced motion and cannot establish animation quality alone.
+
+Estas pruebas no certifican conformidad WCAG ni sustituyen la revisión con lectores de pantalla, dispositivos físicos y otros navegadores.
+
+## Required checks
 
 Run npm ci with a reviewed lockfile, then npm run check. Each step stops on failure in this order.
 

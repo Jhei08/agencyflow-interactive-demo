@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add an isolated five-scene guided demo, presentation layout, optional playback and keyboard navigation.
+- Animate recorded stages and score factors, expose stage and record details and extend the isolated browser check to six widths.
+
 - Add the bilingual JSON playground, controlled store failures, simulated HTTP 422 and a 50-entry session history.
 
 ## 0.3.0

@@ -1,5 +1,13 @@
 # AgencyFlow Interactive Demo
 
+Start **Guided demo** for a five-scene walkthrough. Choose **Presentation** for a wider stage. Use the arrows, numbered steps or Play. Escape leaves presentation, then closes the tour. The workspace keeps its own records. Open **API Playground** or **Execution history** directly for technical evaluation.
+
+Abre **Demostración guiada** para seguir una consulta comercial. En **Presentación**, usa las flechas, los números o **Reproducir**. Puedes pausar, ajustar la velocidad, omitir el movimiento y abrir el inspector. Escape sale de la presentación y después del recorrido. Reiniciar el recorrido conserva el espacio de trabajo.
+
+See [presentation and motion](docs/adr/005-presentation.md) and [local checks](docs/QUALITY_GATES.md).
+
+## Interactive workspace
+
 Select **Qualified lead**, run the simulation and run it again. The first request creates one synthetic record. The second returns that record. Check the score factors, trace and HTTP response. Try **Key conflict** to compare two different requests under one key. Session counters start at zero.
 
 The bilingual UI calls the TypeScript engine in a secure browser context with Web Crypto. Use synthetic inputs only. The tab holds records temporarily. Reset or reload to clear them. No live workflow, customer system or spreadsheet is involved. External links open the original public portfolio or video on demand. See [verification and synchronization](docs/PHASE4.md).
