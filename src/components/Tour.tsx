@@ -16,14 +16,19 @@ import '../styles/tour.css';
 
 type Labels = { c: Copy };
 type Motion = { motion: boolean; toggleMotion: () => void };
-function MotionToggle({ motion, toggleMotion, c }: Labels & Motion) {
+export function MotionToggle({ motion, toggleMotion, c }: Labels & Motion) {
   return (
     <button className="motionControl" onClick={toggleMotion}>
       {motion ? c.motionOff : c.motionOn}
     </button>
   );
 }
-export function TourLauncher({ c, motion, toggleMotion }: Labels & Motion) {
+export function TourLauncher({
+  c,
+  motion,
+  toggleMotion,
+  explore,
+}: Labels & Motion & { explore: () => void }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, set] = useState(false);
   return (
@@ -32,13 +37,10 @@ export function TourLauncher({ c, motion, toggleMotion }: Labels & Motion) {
         <Icon name="play" />
         {c.tour} · 1 min
       </button>
-      <a href="#simulator">{c.explore}</a>
-      <a href="#api">
-        <Icon name="code" />
-        {c.playground}
-      </a>
-      <a href="#history">{c.history}</a>
-      <MotionToggle c={c} motion={motion} toggleMotion={toggleMotion} />
+      <button className="explore" onClick={explore}>
+        {c.explore}
+        <Icon name="arrow" />
+      </button>
       {open && (
         <Studio
           motion={motion}

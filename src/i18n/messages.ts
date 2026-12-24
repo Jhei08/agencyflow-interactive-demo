@@ -2,6 +2,17 @@ export const initialLocale = 'en';
 export type Locale = 'en' | 'es';
 const english = {
   language: 'Language',
+  home: 'Home',
+  lab: 'Lab',
+  resources: 'Resources',
+  promise: 'Know who to contact first.',
+  benefit:
+    'Turn scattered enquiries into a clear follow-up list. AgencyFlow checks contact details, ranks opportunities and catches repeat requests.',
+  stepsTitle: 'From enquiry to follow-up',
+  checkContact: 'Check contact details',
+  rankLead: 'Assess priority',
+  singleLead: 'Keep one record',
+  jump: 'Skip to content',
   receivePurpose: 'Collect the enquiry. The JSON editor checks syntax before validation.',
   validationPurpose: 'Keep contact details usable. Check fields and normalize spacing and email.',
   scoringPurpose: 'Prioritize follow-up. Apply the budget tier and three additional factors.',
@@ -204,6 +215,17 @@ export const messages: Record<Locale, Copy> = {
   en: english,
   es: {
     language: 'Idioma',
+    home: 'Inicio',
+    lab: 'Laboratorio',
+    resources: 'Recursos',
+    promise: 'Decide a quién contactar primero.',
+    benefit:
+      'Convierte consultas dispersas en una lista clara de seguimiento. AgencyFlow valida los datos, prioriza oportunidades y detecta solicitudes repetidas.',
+    stepsTitle: 'De la consulta al seguimiento',
+    checkContact: 'Validar el contacto',
+    rankLead: 'Asignar prioridad',
+    singleLead: 'Evitar duplicados',
+    jump: 'Ir al contenido',
     receivePurpose: 'Recibir la consulta. El editor comprueba la sintaxis JSON antes de validar.',
     validationPurpose:
       'Obtener datos útiles. Se revisan los campos y se normalizan espacios y correo.',
