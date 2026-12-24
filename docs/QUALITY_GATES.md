@@ -44,3 +44,9 @@ Local inspection found a clean branch, intact history and the matching cached or
 ### AF-TECH-001 — Open
 
 The pinned setup-node v4 action uses the deprecated internal Node 20 runtime. The application toolchain stays on Node 26.15.1. Proposed follow-up after runner compatibility review (runner 2.327.1 or newer): [setup-node v6.0.0](https://github.com/actions/setup-node/releases/tag/v6.0.0) at [2028fbc5c25fe9cf00d9f06a71cc4710d4507903](https://github.com/actions/setup-node/commit/2028fbc5c25fe9cf00d9f06a71cc4710d4507903), internal Node 24, with package-manager-cache disabled. Verify in CI before closing.
+
+## Phase 3 — Local verification
+
+Vitest passed 111 tests in six files, including the two existing preview tests, 87 new domain cases and 22 integration cases. Five synthetic examples reproduced the documented scores. See [parity matrix](DOMAIN_PARITY.md). No new dependencies. No engine import in the preview build. Remote synchronization and CI for the new commits remain pending.
+
+All six npm scripts exited 0. The preview still totals 220696 bytes and 68718 gzip bytes using the same per-file method above. Staged-file pattern checks and static asset inspection found no credential indicators or business endpoints. This is a heuristic check, not live network monitoring.
