@@ -1,3 +1,4 @@
+import { Playground, History } from './Advanced';
 import { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import { messages, initialLocale, setDocumentLanguage, type Locale } from '../i18n/messages';
 import { metrics, Session } from '../application/session';
@@ -39,6 +40,7 @@ export function App() {
   }
   const totals = metrics(state);
   const result = state.attempt?.result;
+  const api = state.attempt && 'raw' in state.attempt.request;
   return (
     <>
       <a href="#simulator" className="skip">
@@ -126,7 +128,12 @@ export function App() {
               )}
             </dl>
             <div className="workbench">
-              <Simulator state={state} c={c} session={session} run={() => void session.run()} />
+              <Simulator
+                state={api ? { ...state, attempt: null } : state}
+                c={c}
+                session={session}
+                run={() => void session.run()}
+              />
               <div className="result" tabIndex={-1} ref={status} role="status" aria-live="polite">
                 {state.attempt ? (
                   <div
@@ -135,7 +142,13 @@ export function App() {
                     }
                   >
                     <strong>
-                      {state.busy ? c.busy : result ? outcome(result, c) : c.unexpected}
+                      {state.busy
+                        ? c.busy
+                        : result
+                          ? outcome(result, c)
+                          : state.attempt.rejection
+                            ? c.malformed + ' · HTTP 422'
+                            : c.unexpected}
                     </strong>
                     {result && (
                       <>
@@ -145,7 +158,7 @@ export function App() {
                             {result.response.lead.score}/100 · {c[result.response.lead.priority]}
                           </span>
                         )}
-                        {state.prepared && result.httpStatus === 201 && (
+                        {!api && state.prepared && result.httpStatus === 201 && (
                           <button onClick={() => void session.run()}>{c.nextRun}</button>
                         )}
                         <a href="#inspector">
@@ -160,8 +173,10 @@ export function App() {
               </div>
               <Workflow state={state} c={c} />
             </div>
+            <Playground key={'api-' + resetCount} session={session} state={state} c={c} />
             <Records key={resetCount} state={state} c={c} locale={locale} />
             <Inspector key={state.processed + '-' + Boolean(state.attempt)} state={state} c={c} />
+            <History key={'history-' + resetCount} state={state} c={c} locale={locale} />
             <dialog ref={dialog} aria-labelledby="reset-title">
               <h2 id="reset-title">{c.reset}</h2>
               <p>{c.confirm}</p>

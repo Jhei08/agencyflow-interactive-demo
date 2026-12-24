@@ -94,11 +94,13 @@ export function Workflow({ state, c }: View) {
           >
             {result
               ? 'HTTP ' + result.httpStatus
-              : busy
-                ? c.processing
-                : attempt
-                  ? c.failed
-                  : c.ready}
+              : attempt?.rejection
+                ? 'HTTP 422'
+                : busy
+                  ? c.processing
+                  : attempt
+                    ? c.failed
+                    : c.ready}
           </span>
         </div>
         <ol className="flow" key={state.processed}>

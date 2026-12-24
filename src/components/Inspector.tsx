@@ -35,7 +35,12 @@ export function Inspector({ state, c }: View) {
           </code>
         )}
       </div>
-      {!result ? (
+      {state.attempt?.rejection ? (
+        <>
+          <p>HTTP 422 · {c.malformed}</p>
+          <pre tabIndex={0}>{JSON.stringify(state.attempt.request, null, 2)}</pre>
+        </>
+      ) : !result ? (
         <p>{state.busy ? c.busy : state.attempt ? c.unavailable : c.emptyInspector}</p>
       ) : (
         <>

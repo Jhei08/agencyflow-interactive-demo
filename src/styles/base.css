@@ -39,6 +39,7 @@ body {
 }
 button,
 select,
+textarea,
 input {
   font: inherit;
   color: inherit;
@@ -392,6 +393,7 @@ fieldset {
   grid-column: 1/-1;
 }
 select,
+textarea,
 input {
   width: 100%;
   padding: 9px 11px;
@@ -860,6 +862,7 @@ dialog::backdrop {
     gap: 12px;
   }
   select,
+  textarea,
   input {
     font-size: 1rem;
   }
@@ -997,4 +1000,31 @@ dialog::backdrop {
     transition: none !important;
     animation: none !important;
   }
+}
+
+.advanced {
+  margin-top: 20px;
+  min-width: 0;
+}
+.advanced fieldset,
+.advanced label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.advanced .line {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 12px;
+}
+.advanced label {
+  flex: 1 1 190px;
+}
+.advanced textarea {
+  font-family: monospace;
+  resize: vertical;
+}
+.advanced pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }

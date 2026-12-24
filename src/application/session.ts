@@ -130,7 +130,8 @@ export class Session {
     this.publish({ ...before, busy: true, attempt });
     let result: SimulationResult | undefined;
     try {
-      if (request)
+      if (!request) await Promise.resolve();
+      else
         result = await this.execute(
           request,
           submission ? controlledStore(this.store, submission.failure) : this.store,
