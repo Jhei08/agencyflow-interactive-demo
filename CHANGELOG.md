@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Separate Home, Simulator and Lab while preserving session state. Simplify workflow motion, soften the palette, self-host Latin typefaces and add Chrome profiling.
+
 - Add an isolated five-scene guided demo, presentation layout, optional playback and keyboard navigation.
 - Animate recorded stages and score factors, expose stage and record details and extend the isolated browser check to six widths.
 

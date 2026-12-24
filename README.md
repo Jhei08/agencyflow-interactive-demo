@@ -1,10 +1,10 @@
 # AgencyFlow Interactive Demo
 
-Start **Guided demo** for a five-scene walkthrough. Choose **Presentation** for a wider stage. Use the arrows, numbered steps or Play. Escape leaves presentation, then closes the tour. The workspace keeps its own records. Open **API Playground** or **Execution history** directly for technical evaluation.
+Start **Guided demo** for a five-scene walkthrough. Choose **Presentation** for a wider stage. Use the arrows, numbered steps or Play. Escape leaves presentation, then closes the tour. The workspace keeps its own records. Choose **Simulator** for the form and records, or **Lab** for the JSON editor, inspector and history. The menu beside the language switch contains motion preferences and external links.
 
-Abre **Demostración guiada** para seguir una consulta comercial. En **Presentación**, usa las flechas, los números o **Reproducir**. Puedes pausar, ajustar la velocidad, omitir el movimiento y abrir el inspector. Escape sale de la presentación y después del recorrido. Reiniciar el recorrido conserva el espacio de trabajo.
+Abre **Demostración guiada** para seguir una consulta comercial. En **Presentación**, usa las flechas, los números o **Reproducir**. Puedes pausar, ajustar la velocidad, omitir el movimiento y abrir el inspector. Escape sale de la presentación y después del recorrido. Reiniciar el recorrido conserva el espacio de trabajo. **Simulador** reúne el formulario, el flujo y los registros. **Laboratorio** contiene el editor JSON, el inspector y el historial.
 
-See [presentation and motion](docs/adr/005-presentation.md) and [local checks](docs/QUALITY_GATES.md).
+See [performance and font provenance](docs/REFINEMENT.md), [presentation and motion](docs/adr/005-presentation.md) and [local checks](docs/QUALITY_GATES.md).
 
 ## Interactive workspace
 
