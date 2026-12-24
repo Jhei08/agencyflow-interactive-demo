@@ -7,8 +7,8 @@ import type {
 } from '../domain/lead';
 
 export interface LeadStore {
-  read(): readonly StoredLead[];
-  append(row: StoredLead): void;
+  read(): readonly StoredLead[] | Promise<readonly StoredLead[]>;
+  append(row: StoredLead): void | Promise<void>;
 }
 export interface Runtime {
   uuid(): string;
