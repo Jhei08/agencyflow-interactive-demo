@@ -25,7 +25,7 @@ const channel = env.AGENCYFLOW_BROWSER || 'chrome';
 assert(['chrome', 'msedge'].includes(channel));
 const browser = await chromium.launch({ channel, headless: true, chromiumSandbox: true });
 try {
-  for (const width of env.PROFILE ? [1440] : [320, 375, 768, 1024, 1440, 1920]) {
+  for (const width of env.PROFILE ? [1440] : [1440, 1920, 320, 375, 768, 1024]) {
     const page = await browser.newPage({
       viewport: { width, height: width === 1920 ? 1080 : 900 },
       reducedMotion: env.PROFILE ? 'no-preference' : 'reduce',
@@ -276,6 +276,12 @@ try {
     assert.equal(await page.evaluate(() => globalThis.document.activeElement?.id), 'scenario');
     if (width === 1440) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
+      // The tour's manual suppression survives session reset.
+      assert.equal(await page.locator('main').getAttribute('data-motion'), 'false');
+      await resources.click();
+      await page.locator('.resources .motionControl').click();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('main').getAttribute('data-motion'), 'true');
       await send(201, 1);
       await page.waitForFunction(() =>
         globalThis.document
@@ -285,9 +291,13 @@ try {
       );
       await page.locator('.reset').click();
       await page.locator('dialog .danger').click();
-      assert.equal(
-        await page.locator('.flow').evaluate((el) => el.getAnimations({ subtree: true }).length),
-        0,
+      assert.deepEqual(
+        await page
+          .locator('.flow')
+          .evaluate((el) =>
+            el.getAnimations({ subtree: true }).map((a) => a.animationName ?? a.transitionProperty),
+          ),
+        [],
       );
     }
     assert.deepEqual(requested, new Set(assets.keys()));

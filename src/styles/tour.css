@@ -318,6 +318,7 @@ dialog.studio {
   color: var(--soft);
 }
 .stageButton {
+  transition: none;
   position: absolute;
   inset: 0;
   z-index: 1;
