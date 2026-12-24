@@ -1,9 +1,15 @@
 name: Quality
 on:
   push:
-    branches: [main, feat/project-foundation]
+    branches: [main, 'feat/**']
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+# Branch runs use refs/heads/... and PRs use refs/pull/<number>/merge.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
