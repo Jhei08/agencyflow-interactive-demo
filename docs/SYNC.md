@@ -1,5 +1,7 @@
 # Sincronización privada desde PowerShell
 
+Procedimiento histórico para el primer envío de la fundación. Para el cierre y la Fase 3 usar [BRANCHES.md](BRANCHES.md).
+
 Requiere Git y GitHub CLI autenticados. Si falta la sesión, ejecutar `gh auth login --hostname github.com --web` y elegir Jhei08. No compartir tokens. Ejecutar desde el equipo del propietario. Si Git informa de propiedad dudosa, detenerse y revisar el propietario del directorio. No cambiar las políticas globales.
 
 ## 1. Revisar el destino

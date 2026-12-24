@@ -1,0 +1,68 @@
+[
+  {
+    "body": {
+      "name": "Demo Contact One",
+      "email": "contact1@example.com",
+      "company": "Asterlane Process Studio",
+      "country": "Canada",
+      "service": "Lead Management",
+      "budget": 1200,
+      "source": "website",
+      "message": "Synthetic request to streamline lead intake."
+    },
+    "expected_score": 100,
+    "expected_priority": "high"
+  },
+  {
+    "body": {
+      "name": "Demo Contact Two",
+      "email": "contact2@example.com",
+      "company": "Velora Operations Group",
+      "country": "Spain",
+      "service": "Invoice Automation",
+      "budget": 850,
+      "source": "website",
+      "message": "Synthetic request to automate invoice processing."
+    },
+    "expected_score": 100,
+    "expected_priority": "high"
+  },
+  {
+    "body": {
+      "name": "Demo Contact Three",
+      "email": "contact3@example.com",
+      "company": "Northvale Workflow Labs",
+      "country": "Mexico",
+      "service": "Reporting Integration",
+      "budget": 2500,
+      "source": "website",
+      "message": "Synthetic request to integrate business reporting."
+    },
+    "expected_score": 100,
+    "expected_priority": "high"
+  },
+  {
+    "body": {
+      "name": "Demo Contact Four",
+      "email": "contact4@example.com",
+      "company": "Meridian Quill Analytics",
+      "country": "Colombia",
+      "service": "Data Enrichment",
+      "budget": 250
+    },
+    "expected_score": 50,
+    "expected_priority": "medium"
+  },
+  {
+    "body": {
+      "name": "Demo Contact Five",
+      "email": "contact5@example.com",
+      "company": "Lumenridge Advisory",
+      "country": "Chile",
+      "service": "Appointment Routing",
+      "budget": 100
+    },
+    "expected_score": 20,
+    "expected_priority": "low"
+  }
+]

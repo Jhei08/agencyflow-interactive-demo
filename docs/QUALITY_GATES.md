@@ -41,6 +41,28 @@ Owner evidence at a012c945a2bccf4926fee64b65575f05442b6135 includes matching pri
 
 Local inspection found a clean branch, intact history and the matching cached origin tracking ref. Local npm run check passed with two tests. No live remote query. Before integration, compare the new foundation tip to the remote, verify CI and obtain authorization. Only the reviewed foundation belongs in main and the annotated v0.1.0 tag.
 
-### AF-TECH-001 — Open
+### AF-TECH-001 — Local fix, remote verification pending
 
-The pinned setup-node v4 action uses the deprecated internal Node 20 runtime. The application toolchain stays on Node 26.15.1. Proposed follow-up after runner compatibility review (runner 2.327.1 or newer): [setup-node v6.0.0](https://github.com/actions/setup-node/releases/tag/v6.0.0) at [2028fbc5c25fe9cf00d9f06a71cc4710d4507903](https://github.com/actions/setup-node/commit/2028fbc5c25fe9cf00d9f06a71cc4710d4507903), internal Node 24, with package-manager-cache disabled. Verify in CI before closing.
+The foundation pins setup-node v4 with the deprecated internal Node 20 runtime. Rechecked [v6.0.0](https://github.com/actions/setup-node/releases/tag/v6.0.0) at [2028fbc5c25fe9cf00d9f06a71cc4710d4507903](https://github.com/actions/setup-node/commit/2028fbc5c25fe9cf00d9f06a71cc4710d4507903). Selected the later stable [v7.2.0 release](https://github.com/actions/setup-node/releases/tag/v7.2.0). Its [pinned manifest](https://github.com/actions/setup-node/blob/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/action.yml) uses Node 24 internally and accepts package-manager-cache. Keep it false. The [runner requirement](https://github.com/actions/setup-node/blob/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/README.md) is 2.327.1 or newer. Project Node remains 26.15.1.
+
+Retained [checkout v6.0.2](https://github.com/actions/checkout/releases/tag/v6.0.2) at [de0fac2e4500dabe0009e67214ff5f5447ce83dd](https://github.com/actions/checkout/commit/de0fac2e4500dabe0009e67214ff5f5447ce83dd) with credential persistence disabled. No billing or deployment changes.
+
+Close only after recording the new engine run URL, SHA, actual runner version, successful verify steps and inspection of run annotations and logs without the Node 20 action warning. A green workflow with a skipped job is insufficient. The historical foundation still has the old pin.
+
+## Phase 3 — Local verification
+
+Vitest passed 111 tests in six files, including the two existing preview tests, 87 new domain cases and 22 integration cases. Five synthetic examples reproduced the documented scores. See [parity matrix](DOMAIN_PARITY.md). No new dependencies. No engine import in the preview build. Remote synchronization and CI for the new commits remain pending.
+
+All six npm scripts exited 0. The preview still totals 220696 bytes and 68718 gzip bytes using the same per-file method above. Staged-file pattern checks and static asset inspection found no credential indicators or business endpoints. This is a heuristic check, not live network monitoring.
+
+## Phase 3 — CI governance
+
+The owner confirmed private synchronization at 5bf053a and 62862f9. The cached tracking refs matched both. See [controlled synchronization](BRANCHES.md) for the follow-up commits.
+
+- Push verifies the tip of main or any feat/** branch. PRs targeting main test the merge ref separately. Keep branch names lowercase because [concurrency groups](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency) are case insensitive.
+- Group by workflow and full ref. Newer runs supersede older runs on that ref. Separate PR numbers and branch refs remain independent. A manual run on the same ref can cancel the push run, so avoid dispatch during release verification.
+- [Manual dispatch](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch) requires the updated workflow on the default branch. The cached default was feat/project-foundation. Creating main alone does not update the default or its workflow.
+- Use only standard ubuntu-latest, contents read, ten-minute job timeout, FREE_CI_CONFIRMED and the confirmed zero-spend controls. Check available included minutes before remote work. Never treat absent, skipped, cancelled or stale checks as approval.
+- Local validation uses the installed Prettier YAML parser and structural assertions for triggers, group, cancellation, permissions, job guard, runner, timeout, SHA pins, inputs and commands. GitHub expression evaluation still requires a remote run.
+
+Governance rerun after 8ec5703: typecheck, lint, format:check, test:run, build and check all exited 0. Six test files passed with 111 distinct cases and zero failures both alone and inside check. YAML structural assertions passed. The ten PowerShell snippets parsed without remote execution. No new packages, engine edits or changes to the billing controls.
