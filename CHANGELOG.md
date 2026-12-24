@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add the bilingual JSON playground, controlled store failures, simulated HTTP 422 and a 50-entry session history.
+
+## 0.3.0
+
 - Connect the bilingual simulator to the v0.3 engine with seven synthetic scenarios, guarded session processing and real counters.
 - Add a responsive workflow diagram, scoring rules, JSON inspector, sortable records and confirmed reset.
 - Add 14 local regressions and an optional isolated browser check for five widths.

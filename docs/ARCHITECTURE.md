@@ -21,3 +21,7 @@ The dashboard counts actual attempts, stored rows and high-priority rows. Replay
 ## Reference / Referencia
 
 Phase 1 audited Lead Management v0.3. The portfolio reference workflow.sanitized.json identifies Validate and Normalize, Prepare Lead and Resolve Existing Lead. Compare with ARCHITECTURE.md and TEST_REPORT.md in the lead-management portfolio. D14 and D18 are partial. D15 and D16 document concurrent duplicates. No production guarantees apply.
+
+## Increment 5.1
+
+Both forms use Session.run. See [ADR 004](adr/004-advanced-simulation.md) for the simulated HTTP boundary, failure adapter and history. The inspector shows the latest submitted request. Historical selection is independent of the active draft and workflow.

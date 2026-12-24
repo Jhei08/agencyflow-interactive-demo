@@ -20,6 +20,12 @@ store.reset();
 
 Selecciona ES, ejecuta el prospecto cualificado y reenvíalo. Verás dos solicitudes y un único registro. Los escenarios de duplicado, repetición y conflicto requieren crear el original y enviar una segunda solicitud. Revisa el inspector y la [matriz de paridad](docs/DOMAIN_PARITY.md). Las pruebas visuales de la fundación no validan esta nueva interfaz.
 
+## API Playground / Laboratorio de API
+
+Use synthetic data only. Choose a lookup or storage failure before submitting a fresh valid lead. Restore the example to clear the fault, then submit twice for creation and replay. A replay skips storage. Compare malformed JSON (422) with invalid fields (400). History keeps the latest 50 attempts in this tab. Confirm reset to clear records, history, editor and totals.
+
+Usa solo datos sintéticos. Elige un fallo de consulta o almacenamiento con un prospecto nuevo. Restablece el ejemplo y ejecuta dos veces para crear y repetir. El historial permite filtrar y revisar las 50 solicitudes más recientes sin reenviarlas. Consulta los [límites locales](docs/adr/004-advanced-simulation.md).
+
 ## Local setup
 
 Use Node 26.15.1 and npm 11.21.3. Run commands inside this repository. For a clean installation in PowerShell use `npm.cmd ci` with the committed lockfile. Run `npm.cmd audit` and `npm.cmd run check`.
