@@ -8,7 +8,7 @@ const requireTool = createRequire(
   new globalThis.URL('../.npm-cache/browser/package.json', import.meta.url),
 );
 const { chromium } = requireTool('playwright');
-const out = 'test-results/phase4';
+const out = 'test-results/experience';
 await mkdir(out, { recursive: true });
 const assets = new Map([['/', await readFile('dist/index.html')]]);
 for (const file of await readdir('dist/assets')) {
@@ -20,9 +20,9 @@ const channel = env.AGENCYFLOW_BROWSER || 'chrome';
 assert(['chrome', 'msedge'].includes(channel));
 const browser = await chromium.launch({ channel, headless: true, chromiumSandbox: true });
 try {
-  for (const width of [320, 375, 768, 1024, 1440]) {
+  for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     const page = await browser.newPage({
-      viewport: { width, height: 900 },
+      viewport: { width, height: width === 1920 ? 1080 : 900 },
       reducedMotion: 'reduce',
       serviceWorkers: 'block',
     });
@@ -72,7 +72,7 @@ try {
       });
     }
     async function send(code, count) {
-      await page.locator('.primary').click();
+      await page.locator('#simulator .primary').click();
       await page.waitForFunction(
         ({ code, count }) =>
           globalThis.document.querySelector('.result code')?.textContent === 'HTTP ' + code &&
@@ -86,7 +86,78 @@ try {
     assert.equal(await page.locator('h1').innerText(), 'Gestión de prospectos');
     await send(201, 1);
     await capture('es-created');
+    const tour = page.locator('.tour');
+    const launch = page.locator('.launch .startTour');
+    await launch.click();
+    await tour.locator('.story').waitFor();
+    assert.equal(
+      await tour.locator('.story').evaluate((el) => el.getAnimations({ subtree: true }).length),
+      0,
+    );
+    await tour.locator('.tourBar button').first().click();
+    if (width === 1920) {
+      const full = tour.locator('.tourBar button').nth(1);
+      await full.click();
+      await page.waitForFunction(() => !!globalThis.document.fullscreenElement);
+      await full.click();
+      await page.waitForFunction(() => !globalThis.document.fullscreenElement);
+    }
+    await page.keyboard.press('ArrowRight');
+    await tour.locator('.compare').waitFor();
+    await tour.locator('.evidence > button').click();
+    await tour.locator('p').filter({ hasText: 'HTTP 400' }).waitFor();
+    await tour.locator('.transport button').last().click();
+    await tour.locator('.letter').waitFor();
+    for (let i = 0; i < 5; i++) {
+      await tour.locator('.steps button').nth(i).click();
+      assert.equal(await tour.locator('[aria-current=step]').innerText(), String(i + 1));
+      if (i === 3) {
+        await tour.locator('.choices button').nth(2).click();
+        await tour.getByText('HTTP 409', { exact: true }).waitFor();
+      }
+      if (i === 4) {
+        await tour.locator('.stageButton').nth(2).click();
+        await tour.locator('.stageInfo pre').waitFor();
+        await tour.locator('.stageButton').nth(2).click();
+      }
+      const sizes = await tour.evaluate((el) => [
+        el.scrollWidth - el.clientWidth,
+        el.scrollHeight - el.clientHeight,
+      ]);
+      assert(sizes[0] <= 1, width + ' scene ' + i + ' overflow ' + sizes);
+      if (width === 1920) assert(sizes[1] <= 1, 'studio overflow ' + sizes);
+      await tour.evaluate((el) => el.scrollTo(0, 0));
+      await page.screenshot({ path: out + '/' + width + '-scene-' + i + '.png' });
+    }
+    if (width === 1440) {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await tour.locator('.steps button').nth(2).click();
+      assert(
+        (await tour
+          .locator('.story')
+          .evaluate((el) => el.getAnimations({ subtree: true }).length)) > 0,
+      );
+      await tour.locator('.motionControl').click();
+      assert.equal(
+        await tour.locator('.story').evaluate((el) => el.getAnimations({ subtree: true }).length),
+        0,
+      );
+      await tour.locator('.transport select').selectOption('2');
+      await tour.locator('.transport button').nth(2).click();
+      await tour.locator('.choices').waitFor({ timeout: 8500 });
+      await tour.locator('.transport button').nth(2).click();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+    }
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.tour:not(.studio)');
+    await page.keyboard.press('Escape');
+    await tour.waitFor({ state: 'detached' });
+    assert(await launch.evaluate((el) => el === globalThis.document.activeElement));
+
     assert.deepEqual(await stats(), ['1', '1', '1', '0', '0', '0']);
+    await page.locator('.records tbody button').click();
+    await page.locator('.records .stageInfo').waitFor();
+    await page.locator('.records tbody button').click();
     await page.locator('summary').click();
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await page.waitForSelector('html[lang="en"]');
@@ -104,12 +175,12 @@ try {
       await scenario.selectOption(value);
       await send(201, ++count);
       await send(status, ++count);
-      assert((await page.locator('pre').textContent()).includes(detail));
+      assert((await page.locator('#inspector pre').textContent()).includes(detail));
       assert.equal(await page.locator('.flow li').nth(7).getAttribute('class'), 'skipped');
     }
     assert.deepEqual(await stats(), ['4', '4', '8', '1', '1', '2']);
     await page.getByRole('button', { name: 'Trace', exact: true }).click();
-    assert((await page.locator('pre').textContent()).includes('skipped'));
+    assert((await page.locator('#inspector pre').textContent()).includes('skipped'));
     await capture('en-conflict');
     await page.locator('.records select').first().selectOption('low');
     assert.equal(await page.locator('tbody tr').count(), 0);
