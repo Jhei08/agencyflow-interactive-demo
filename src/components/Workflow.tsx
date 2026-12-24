@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { stages, stageStatus, type Stage } from '../application/session';
 import { rules } from '../domain/scoring';
 import type { SimulationResult } from '../application/contracts';
@@ -79,7 +79,14 @@ export function Score({ state, c }: View) {
 export function Workflow({ state, c, diagramOnly = false }: View & { diagramOnly?: boolean }) {
   const { attempt, busy } = state;
   const [selected, select] = useState<Stage>();
+  const flow = useRef<HTMLOListElement>(null);
   const path = motionPath(state);
+
+  function inspect(stage: Stage) {
+    // Direct interaction takes precedence over the illustrative trace.
+    flow.current?.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    select(selected === stage ? undefined : stage);
+  }
 
   const result = attempt?.result;
   return (
@@ -107,7 +114,7 @@ export function Workflow({ state, c, diagramOnly = false }: View & { diagramOnly
                     : c.ready}
           </span>
         </div>
-        <ol className="flow" key={state.processed}>
+        <ol ref={flow} className="flow" key={state.processed}>
           {stages.map((stage) => {
             const status = stageStatus(stage, state);
             return (
@@ -120,7 +127,7 @@ export function Workflow({ state, c, diagramOnly = false }: View & { diagramOnly
                   className="stageButton"
                   aria-expanded={selected === stage}
                   aria-label={c[stage] + ' · ' + c[status]}
-                  onClick={() => select(selected === stage ? undefined : stage)}
+                  onClick={() => inspect(stage)}
                 />
                 <span className="node">
                   <Icon name={stage} size={20} />

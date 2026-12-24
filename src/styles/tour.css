@@ -374,38 +374,20 @@ tbody tr:is(:hover, :focus-within) {
     border-radius: inherit;
     opacity: 0;
     pointer-events: none;
-    animation: visit var(--flow-time) var(--ease) backwards;
+    animation: visit var(--flow-time) var(--ease);
     animation-delay: calc(var(--step) * var(--flow-time));
-  }
-  main[data-motion='true'] .flow li.completed:has(+ :is(.completed, .failed))::after {
-    animation: transfer var(--flow-time) var(--ease) backwards;
-    animation-delay: calc(var(--step) * var(--flow-time));
-  }
-  @keyframes transfer {
-    0%,
-    45% {
-      opacity: 0.3;
-    }
-    75% {
-      opacity: 1;
-    }
   }
   @keyframes visit {
-    0% {
-      opacity: 0;
-      transform: scale(0.97);
-    }
-    32%,
-    63% {
-      opacity: 1;
-      transform: scale(1);
-    }
+    0%,
     100% {
       opacity: 0;
-      transform: scale(1.025);
+    }
+    35%,
+    60% {
+      opacity: 1;
     }
   }
-  [data-scored='true'] .dial circle + circle {
+  .tour [data-scored='true'] .dial circle + circle {
     animation: fillScore var(--score-time) var(--ease) both;
   }
   @keyframes fillScore {
@@ -413,26 +395,26 @@ tbody tr:is(:hover, :focus-within) {
       stroke-dashoffset: 100;
     }
   }
-  [data-scored='true'] :is(.factors div, .dial strong, .pill),
+  .tour [data-scored='true'] :is(.factors div, .dial strong, .pill),
   .result > div,
-  .stageInfo,
+  .records .stageInfo,
   .inspector pre,
   .compare {
     animation: enter var(--entry) var(--ease) both;
   }
-  [data-scored='true'] .factors div:nth-child(2) {
+  .tour [data-scored='true'] .factors div:nth-child(2) {
     animation-delay: var(--micro);
   }
-  [data-scored='true'] .factors div:nth-child(3) {
+  .tour [data-scored='true'] .factors div:nth-child(3) {
     animation-delay: 300ms;
   }
-  [data-scored='true'] .factors div:nth-child(4) {
+  .tour [data-scored='true'] .factors div:nth-child(4) {
     animation-delay: 450ms;
   }
-  [data-scored='true'] .dial strong {
+  .tour [data-scored='true'] .dial strong {
     animation-delay: 540ms;
   }
-  [data-scored='true'] .pill {
+  .tour [data-scored='true'] .pill {
     animation-delay: 680ms;
   }
   button:active:not(:disabled, .stageButton) {
@@ -516,33 +498,6 @@ main[data-motion='false'] *::after {
   }
   .normalize span:nth-child(5) {
     grid-row: 3;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .workbench .scoreBody[data-scored='true'] {
-    animation: enter var(--entry) var(--ease) calc(2 * var(--flow-time)) backwards;
-  }
-  .workbench [data-scored='true'] .dial circle + circle {
-    animation-delay: calc(2 * var(--flow-time));
-  }
-  .workbench [data-scored='true'] :is(.dial strong, .pill, .factors div) {
-    animation-delay: calc(2 * var(--flow-time) + var(--offset, 0ms));
-  }
-  .workbench .factors div:nth-child(2) {
-    --offset: 150ms;
-  }
-  .workbench .factors div:nth-child(3) {
-    --offset: 300ms;
-  }
-  .workbench .factors div:nth-child(4) {
-    --offset: 450ms;
-  }
-  .workbench .dial strong {
-    --offset: 540ms;
-  }
-  .workbench .scoreBody .pill {
-    --offset: 680ms;
   }
 }
 
