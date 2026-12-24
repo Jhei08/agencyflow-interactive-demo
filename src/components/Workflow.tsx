@@ -1,4 +1,5 @@
 import { stages, stageStatus } from '../application/session';
+import { rules } from '../domain/scoring';
 import type { SimulationResult } from '../application/contracts';
 import type { Copy } from '../i18n/messages';
 import { Icon } from './Icon';
@@ -47,6 +48,29 @@ function Score({ state, c }: View) {
         {lead && <b className={'pill ' + lead.priority}>{c[lead.priority]}</b>}
       </div>
       <p>{lead ? c.explain : scored ? c.candidate : c.noScore}</p>
+      <details>
+        <summary>{c.scoringRules}</summary>
+        <p>{c.tier}</p>
+        <ul>
+          {rules.budget.map(({ minimum, points }) => (
+            <li key={minimum}>
+              {c.budget} ≥ {minimum} · +{points}
+            </li>
+          ))}
+          <li>
+            {c.company} ({c.present}) · +{rules.company}
+          </li>
+          <li>
+            {c.message} ≥ {rules.messageLength} {c.units} · +{rules.message}
+          </li>
+          <li>
+            {c.source} ({c.present}) · +{rules.source}
+          </li>
+          <li>
+            {c.high} ≥ {rules.high} · {c.medium} ≥ {rules.medium} · {c.low} &lt; {rules.medium}
+          </li>
+        </ul>
+      </details>
     </section>
   );
 }

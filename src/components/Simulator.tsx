@@ -63,6 +63,7 @@ export function Simulator({
     <form
       className="panel simulator"
       id="simulator"
+      tabIndex={-1}
       onSubmit={(e) => {
         e.preventDefault();
         run();
@@ -103,7 +104,7 @@ export function Simulator({
           </div>
           <p aria-live="polite">
             {locked && <b>{prepared ? c.second : c.first} </b>}
-            {c[`${scenario}Help`]}
+            {state.edited ? c.custom : c[`${scenario}Help`]}
           </p>
         </div>
         <div className="fields">{fields.map(fieldControl)}</div>

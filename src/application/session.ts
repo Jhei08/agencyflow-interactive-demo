@@ -22,6 +22,7 @@ type SessionState = {
   draft: Draft;
   scenario: Scenario;
   prepared: boolean;
+  edited: boolean;
   busy: boolean;
   attempt: Attempt | null;
   records: readonly StoredLead[];
@@ -35,6 +36,7 @@ function initial(): SessionState {
     draft: example('qualified', 0),
     scenario: 'qualified',
     prepared: false,
+    edited: false,
     busy: false,
     attempt: null,
     records: [],
@@ -92,6 +94,7 @@ export class Session {
     this.publish({
       ...this.state,
       scenario,
+      edited: false,
       prepared: false,
       attempt: null,
       draft: example(scenario, this.state.processed + 1),
@@ -99,7 +102,7 @@ export class Session {
   }
   edit(draft: Draft) {
     if (!this.state.busy && !guided(this.state.scenario))
-      this.publish({ ...this.state, draft: { ...draft }, attempt: null });
+      this.publish({ ...this.state, edited: true, draft: { ...draft }, attempt: null });
   }
   async run() {
     const before = this.state;

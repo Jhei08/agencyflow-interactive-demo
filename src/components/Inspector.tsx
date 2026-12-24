@@ -36,7 +36,7 @@ export function Inspector({ state, c }: View) {
         )}
       </div>
       {!result ? (
-        <p>{state.busy ? c.busy : c.emptyInspector}</p>
+        <p>{state.busy ? c.busy : state.attempt ? c.unavailable : c.emptyInspector}</p>
       ) : (
         <>
           <div className="controls">

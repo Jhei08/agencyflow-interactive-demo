@@ -139,6 +139,14 @@ export function App() {
                     {result && (
                       <>
                         <code>HTTP {result.httpStatus}</code>
+                        {result.response.status !== 'error' && (
+                          <span>
+                            {result.response.lead.score}/100 · {c[result.response.lead.priority]}
+                          </span>
+                        )}
+                        {state.prepared && result.httpStatus === 201 && (
+                          <button onClick={() => void session.run()}>{c.nextRun}</button>
+                        )}
                         <a href="#inspector">
                           {c.details} <Icon name="arrow" size={15} />
                         </a>

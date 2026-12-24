@@ -584,6 +584,29 @@ label {
   align-items: center;
   margin-top: 12px;
 }
+summary {
+  color: var(--mint);
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+details ul {
+  color: var(--soft);
+  padding-left: 18px;
+  font-size: 0.85rem;
+}
+.result button {
+  font-size: 0.85rem;
+}
+@media (max-width: 960px) {
+  .simulator .primary {
+    position: sticky;
+    bottom: 8px;
+    z-index: 2;
+  }
+}
 .dial {
   display: grid;
   place-items: center;
