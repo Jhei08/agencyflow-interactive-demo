@@ -2,7 +2,7 @@
 
 Technical preview with an English and Spanish simulation notice. No lead processing, storage or network integration. See [quality gates](docs/QUALITY_GATES.md) and [private synchronization](docs/SYNC.md).
 
-Vista previa bilingüe con datos exclusivamente sintéticos. No procesa ni guarda prospectos. La validación visual y la CI remota siguen pendientes.
+Vista previa bilingüe con datos exclusivamente sintéticos. El propietario verificó ambos idiomas y la CI de la fundación en a012c94.
 
 ## Local setup
 

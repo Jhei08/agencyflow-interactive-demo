@@ -34,3 +34,13 @@ Artifact bytes, followed by gzip bytes per file using Node zlib.gzipSync default
 Static inspection found both notices in the bundle and only local asset references in HTML. Browser interaction, observed network traffic and remote CI remain unverified.
 
 Final local run: all six scripts exited 0, including the combined check. Two distinct tests passed and none failed.
+
+## Foundation acceptance — 2026-12-24
+
+Owner evidence at a012c945a2bccf4926fee64b65575f05442b6135 includes matching private GitHub HEAD, seven commits, successful Actions with zero additional spending budget, desktop rendering in English and Spanish, a mobile screenshot and initial network inspection with HTML, JS and CSS only. The owner also confirmed npm ci and zero audit findings. These observations apply to the foundation only.
+
+Local inspection found a clean branch, intact history and the matching cached origin tracking ref. Local npm run check passed with two tests. No live remote query. Before integration, compare the new foundation tip to the remote, verify CI and obtain authorization. Only the reviewed foundation belongs in main and the annotated v0.1.0 tag.
+
+### AF-TECH-001 — Open
+
+The pinned setup-node v4 action uses the deprecated internal Node 20 runtime. The application toolchain stays on Node 26.15.1. Proposed follow-up after runner compatibility review (runner 2.327.1 or newer): [setup-node v6.0.0](https://github.com/actions/setup-node/releases/tag/v6.0.0) at [2028fbc5c25fe9cf00d9f06a71cc4710d4507903](https://github.com/actions/setup-node/commit/2028fbc5c25fe9cf00d9f06a71cc4710d4507903), internal Node 24, with package-manager-cache disabled. Verify in CI before closing.
