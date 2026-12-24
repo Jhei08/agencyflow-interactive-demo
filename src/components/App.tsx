@@ -25,7 +25,8 @@ export function App() {
   const [resetCount, reset] = useState(0);
   useEffect(() => {
     setDocumentLanguage(document.documentElement, locale);
-  }, [locale]);
+    document.title = 'AgencyFlow · ' + c.title;
+  }, [locale, c.title]);
   useEffect(() => {
     if (state.attempt && !state.busy) status.current?.focus();
   }, [state.attempt, state.busy]);

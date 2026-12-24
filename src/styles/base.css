@@ -4,7 +4,7 @@
   --surface: #121d2b;
   --raised: #192739;
   --border: #29394c;
-  --control: #50657d;
+  --control: #738aa3;
   --mint: #51dfc6;
   --ink: #f1f5f9;
   --soft: #abbcd0;
@@ -208,7 +208,8 @@ body:has(#inspector:target) nav a:last-child {
 button[aria-pressed='true'] {
   background: #1b3e42;
   color: var(--mint);
-  border-color: #35726e;
+  border-color: #51b4a8;
+  box-shadow: inset 0 -2px var(--mint);
 }
 main {
   padding-block: 22px 64px;
@@ -366,7 +367,7 @@ fieldset {
 }
 .scenario select {
   background: #122c33;
-  border-color: #35726e;
+  border-color: #51b4a8;
   color: var(--mint);
   font-weight: 650;
 }
@@ -422,7 +423,7 @@ label {
   border-color: transparent;
   width: 100%;
   min-height: 49px;
-  margin: 20px 0 10px;
+  margin: 0 0 18px;
   position: relative;
 }
 .primary:hover:not(:disabled) {
@@ -600,12 +601,8 @@ details ul {
 .result button {
   font-size: 0.85rem;
 }
-@media (max-width: 960px) {
-  .simulator .primary {
-    position: sticky;
-    bottom: 8px;
-    z-index: 2;
-  }
+.simulator > small {
+  margin-top: 14px;
 }
 .dial {
   display: grid;

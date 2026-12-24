@@ -68,7 +68,6 @@ export function Simulator({
         e.preventDefault();
         run();
       }}
-      noValidate
       autoComplete="off"
     >
       <h2>
@@ -107,12 +106,12 @@ export function Simulator({
             {state.edited ? c.custom : c[`${scenario}Help`]}
           </p>
         </div>
-        <div className="fields">{fields.map(fieldControl)}</div>
         <button className="primary" type="submit">
           <Icon name={busy ? 'processing' : 'play'} />
           {busy ? c.busy : locked && !prepared ? c.prepare : c.run}
           <Icon name="arrow" />
         </button>
+        <div className="fields">{fields.map(fieldControl)}</div>
       </fieldset>
       <small>{c.privacy}</small>
     </form>
