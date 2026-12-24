@@ -104,6 +104,8 @@ try {
     }
     await page.keyboard.press('ArrowRight');
     await tour.locator('.compare').waitFor();
+    assert.equal(await page.locator('#inspector').count(), 1);
+    assert.equal(await tour.locator('#tour-inspector').count(), 1);
     await tour.locator('.evidence > button').click();
     await tour.locator('p').filter({ hasText: 'HTTP 400' }).waitFor();
     await tour.locator('.transport button').last().click();

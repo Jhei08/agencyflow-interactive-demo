@@ -23,7 +23,7 @@ export function Inspector({ state, c, id = 'inspector' }: View & { id?: string }
     }
   }
   return (
-    <section className="panel inspector" id="inspector" tabIndex={-1}>
+    <section className="panel inspector" id={id} tabIndex={-1}>
       <div className="panelHeading">
         <h2>
           <Icon name="code" />
