@@ -35,6 +35,7 @@ export function Playground({ state, c, session }: View & { session: Session }) {
   const allowed = withinLimits(input);
   return (
     <form
+      id="api"
       className="panel advanced"
       autoComplete="off"
       onSubmit={(e) => {
@@ -137,7 +138,7 @@ export function History({ state, c, locale }: View & { locale: Locale }) {
   const entry = entries.find((x) => x.id === id) ?? entries[0];
   const result = entry?.result;
   return (
-    <section className="panel advanced">
+    <section id="history" className="panel advanced">
       <h2>{c.history}</h2>
       <small>
         {c.latest} · {state.history.length}/{historyLimit}

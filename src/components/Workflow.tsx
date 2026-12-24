@@ -9,7 +9,7 @@ export function outcome(result: SimulationResult, c: Copy) {
   const r = result.response;
   return r.status === 'error' ? c[r.error_code] : c[r.status];
 }
-function Score({ state, c }: View) {
+export function Score({ state, c }: View) {
   const result = state.attempt?.result;
   const scored = result && 'breakdown' in result ? result.breakdown : undefined;
   const lead = result && result.response.status !== 'error' ? result.response.lead : null;
@@ -75,7 +75,7 @@ function Score({ state, c }: View) {
   );
 }
 
-export function Workflow({ state, c }: View) {
+export function Workflow({ state, c, diagramOnly = false }: View & { diagramOnly?: boolean }) {
   const { attempt, busy } = state;
   const result = attempt?.result;
   return (
@@ -122,7 +122,7 @@ export function Workflow({ state, c }: View) {
         </ol>
         <small>{c.traceNote}</small>
       </section>
-      <Score state={state} c={c} />
+      {!diagramOnly && <Score key={state.processed} state={state} c={c} />}
     </div>
   );
 }

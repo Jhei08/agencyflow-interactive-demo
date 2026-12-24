@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { View } from './Simulator';
 import { Icon } from './Icon';
-export function Inspector({ state, c }: View) {
+export function Inspector({ state, c, id = 'inspector' }: View & { id?: string }) {
   const [tab, select] = useState<'input' | 'output' | 'trace'>('output');
   const [feedback, setFeedback] = useState<'copy' | 'copied' | 'copyFailed'>('copy');
   const [copying, setCopying] = useState(false);

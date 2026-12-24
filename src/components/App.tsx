@@ -1,3 +1,4 @@
+import { TourLauncher } from './Tour';
 import { Playground, History } from './Advanced';
 import { useState, useRef, useEffect, useSyncExternalStore } from 'react';
 import { messages, initialLocale, setDocumentLanguage, type Locale } from '../i18n/messages';
@@ -114,6 +115,7 @@ export function App() {
         <p className="intro">{c.intro}</p>
         {ready ? (
           <>
+            <TourLauncher c={c} />
             <dl aria-label={c.stats} className="stats">
               {(['stored', 'high', 'processed', 'duplicates', 'replays', 'errors'] as const).map(
                 (key) => (
@@ -137,10 +139,22 @@ export function App() {
               <div className="result" tabIndex={-1} ref={status} role="status" aria-live="polite">
                 {state.attempt ? (
                   <div
+                    key={state.attempt.id + String(state.busy)}
                     className={
                       result?.response.status === 'error' || (!state.busy && !result) ? 'error' : ''
                     }
                   >
+                    <Icon
+                      name={
+                        state.busy
+                          ? 'processing'
+                          : result?.httpStatus === 201
+                            ? 'stored'
+                            : result?.httpStatus === 200
+                              ? 'replays'
+                              : 'errors'
+                      }
+                    />
                     <strong>
                       {state.busy
                         ? c.busy

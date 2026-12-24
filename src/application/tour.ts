@@ -1,10 +1,16 @@
 import { Session } from './session';
-import { example, toRequest } from './scenarios';
+import { example } from './scenarios';
 
 export const scenes = ['inbox', 'clean', 'rank', 'repeat', 'follow'] as const;
 export type Scene = (typeof scenes)[number];
+const sample = example('qualified', 0);
 export const inquiry = {
-  ...(toRequest(example('qualified', 0)).body as object),
+  company: sample.company,
+  service: sample.service,
+  country: sample.country,
+  source: sample.source,
+  message: sample.message,
+  budget: Number(sample.budget),
   name: 'Avery   Stone',
   email: 'AVERY@EXAMPLE.COM',
 };
