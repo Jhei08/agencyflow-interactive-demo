@@ -1,3 +1,4 @@
+import { controlledStore, parseSubmission, withinLimits, type Submission } from './http';
 import { MemoryLeadStore } from '../infrastructure/memoryLeadStore';
 import { simulateLead } from './simulateLead';
 import { example, followUp, guided, toRequest, type Scenario, type Draft } from './scenarios';
@@ -17,7 +18,14 @@ export const stages = [
 ] as const;
 export type Stage = (typeof stages)[number];
 export type Status = ExecutionTrace[keyof ExecutionTrace] | 'pending' | 'processing';
-type Attempt = { request: SimulationRequest; result?: SimulationResult };
+export const historyLimit = 50;
+type Attempt = {
+  id: number;
+  date: string;
+  request: SimulationRequest | Submission;
+  rejection?: 422;
+  result?: SimulationResult;
+};
 type SessionState = {
   draft: Draft;
   scenario: Scenario;
@@ -25,6 +33,7 @@ type SessionState = {
   edited: boolean;
   busy: boolean;
   attempt: Attempt | null;
+  history: readonly Attempt[];
   records: readonly StoredLead[];
   processed: number;
   duplicates: number;
@@ -39,6 +48,7 @@ function initial(): SessionState {
     edited: false,
     busy: false,
     attempt: null,
+    history: [],
     records: [],
     processed: 0,
     duplicates: 0,
@@ -58,6 +68,8 @@ export function metrics(s: SessionState) {
 }
 export function stageStatus(stage: Stage, { attempt, busy }: SessionState): Status {
   if (!attempt) return 'pending';
+  if (attempt.rejection)
+    return stage === 'receive' ? 'failed' : stage === 'response' ? 'completed' : 'skipped';
   if (stage === 'receive') return busy ? 'processing' : 'completed';
   if (!attempt.result) return busy ? 'pending' : stage === 'response' ? 'failed' : 'skipped';
   return stage === 'response' ? 'completed' : attempt.result.trace[stage];
@@ -104,24 +116,45 @@ export class Session {
     if (!this.state.busy && !guided(this.state.scenario))
       this.publish({ ...this.state, edited: true, draft: { ...draft }, attempt: null });
   }
-  async run() {
+  async run(input?: Submission) {
     const before = this.state;
-    if (before.busy) return false;
-    const request = toRequest(before.draft);
-    this.publish({ ...before, busy: true, attempt: { request } });
+    if (before.busy || (input && !withinLimits(input))) return false;
+    const submission = input && { ...input };
+    const payload = submission ?? toRequest(before.draft);
+    const request = 'raw' in payload ? parseSubmission(payload) : payload;
+    const attempt: Attempt = {
+      id: before.processed + 1,
+      date: new Date().toISOString(),
+      request: payload,
+    };
+    this.publish({ ...before, busy: true, attempt });
     let result: SimulationResult | undefined;
     try {
-      result = await this.execute(request, this.store);
+      if (request)
+        result = await this.execute(
+          request,
+          submission ? controlledStore(this.store, submission.failure) : this.store,
+        );
     } catch {
       result = undefined;
     } finally {
       const response = result?.response;
       const duplicate = response?.status === 'error' && response.error_code === 'DUPLICATE_LEAD';
-      const prepare = guided(before.scenario) && !before.prepared && response?.status === 'created';
+      const prepare =
+        !submission &&
+        guided(before.scenario) &&
+        !before.prepared &&
+        response?.status === 'created';
+      const completed: Attempt = request
+        ? result
+          ? { ...attempt, result }
+          : attempt
+        : { ...attempt, rejection: 422 };
       this.publish({
         ...before,
         busy: false,
-        attempt: result ? { request, result } : { request },
+        attempt: completed,
+        history: [completed, ...before.history].slice(0, historyLimit),
         records: this.store.read(),
         processed: before.processed + 1,
         errors: before.errors + Number(!response || (response.status === 'error' && !duplicate)),
