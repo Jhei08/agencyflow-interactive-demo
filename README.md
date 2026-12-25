@@ -1,67 +1,41 @@
 # AgencyFlow Interactive Demo
 
-AgencyFlow simulates sequential lead processing in a browser. It uses synthetic examples and temporary memory. It does not run n8n, sync a CRM or provide production concurrency guarantees.
+**[Interactive demo · Public verification pending / Demostración pendiente de verificación pública](https://jhei08.github.io/agencyflow-interactive-demo/)**
 
-Esta demostración reproduce el flujo comercial con datos sintéticos. No ejecuta el workflow original ni guarda registros fuera de la sesión. Usa solo ejemplos ficticios, también en el editor JSON.
+When enquiries arrive through different channels, a sales team needs to decide whom to contact first and avoid following up twice. AgencyFlow shows how a single enquiry becomes a validated, prioritized record. Start **Guided demo** to follow a synthetic example in about a minute.
 
-Start **Guided demo** for a five-scene walkthrough. Choose **Presentation** for a wider stage. Use the arrows, numbered steps or Play. Escape leaves presentation, then closes the tour. The workspace keeps its own records. Choose **Simulator** for the form and records, or **Lab** for the JSON editor, inspector and history. The menu beside the language switch contains motion preferences and external links.
+Cuando llegan consultas por distintos canales, el equipo necesita decidir a quién responder primero y evitar contactos duplicados. Abre **Demostración guiada** para seguir una solicitud ficticia desde la validación hasta la clasificación. Elige **ES** para ver el recorrido en español.
 
-Abre **Demostración guiada** para seguir una consulta comercial. En **Presentación**, usa las flechas, los números o **Reproducir**. Puedes pausar, ajustar la velocidad, omitir el movimiento y abrir el inspector. Escape sale de la presentación y después del recorrido. Reiniciar el recorrido conserva el espacio de trabajo. **Simulador** reúne el formulario, el flujo y los registros. **Laboratorio** contiene el editor JSON, el inspector y el historial.
+## Explore / Explorar
 
-See [performance and font provenance](docs/REFINEMENT.md), [presentation and motion](docs/adr/005-presentation.md) and [local checks](docs/QUALITY_GATES.md).
+- **Home · Inicio** — Follow the five scenes or open Presentation. The tour has its own session.
+- **Simulator · Simulador** — Run a qualified lead twice. Compare the score, trace and single record. Try a changed key or budget.
+- **Lab · Laboratorio** — Edit JSON, simulate lookup and storage failures, and compare the last 50 requests and responses.
 
-## Interactive workspace
+Use synthetic data only. This browser simulation is separate from the [original n8n workflow](https://github.com/Jhei08/agencyflow-lead-management). It does not contact a CRM, spreadsheet or live workflow. Sessions process one request at a time. Created records accumulate in tab memory until reset or reload. Scores illustrate rules and do not predict sales.
 
-Select **Qualified lead**, run the simulation and run it again. The first request creates one synthetic record. The second returns that record. Check the score factors, trace and HTTP response. Try **Key conflict** to compare two different requests under one key. Session counters start at zero.
+Usa solo datos ficticios. La simulación no ejecuta n8n ni escribe en sistemas externos. Reiniciar o recargar borra la sesión. Los ejemplos secuenciales no demuestran garantías de concurrencia ni validación para producción.
 
-The bilingual UI calls the TypeScript engine in a secure browser context with Web Crypto. Use synthetic inputs only. The tab holds records temporarily. Reset or reload to clear them. No live workflow, customer system or spreadsheet is involved. External links open the original public portfolio or video on demand. See [release checks and known limitations](docs/RELEASE.md).
+## Architecture and local checks / Arquitectura y pruebas
 
-```ts
-import { simulateLead } from './src/application/simulateLead';
-import { MemoryLeadStore } from './src/infrastructure/memoryLeadStore';
+React renders the bilingual interface. A TypeScript session calls `simulateLead` for validation, scoring, idempotency and deduplication. Web Crypto identifies requests and a memory store isolates each session. Vite produces a static site. Use a secure browser context such as HTTPS or localhost.
 
-const store = new MemoryLeadStore();
-const request = {
-  body: { name: 'Demo', email: 'demo@example.com', service: 'CRM' },
-  idempotencyKey: 'demo-1',
-};
-const created = await simulateLead(request, store);
-const replay = await simulateLead(request, store);
-store.reset();
+With Node 26.15.1 and npm 11.21.3, run in PowerShell from the repository root.
+
+```powershell
+npm.cmd ci
+npm.cmd run check
+npm.cmd run preview -- --host 127.0.0.1
 ```
 
-Selecciona ES, ejecuta el prospecto cualificado y reenvíalo. Verás dos solicitudes y un único registro. Los escenarios de duplicado, repetición y conflicto requieren crear el original y enviar una segunda solicitud. Revisa el inspector y la [matriz de paridad](docs/DOMAIN_PARITY.md). Las pruebas visuales de la fundación no validan esta nueva interfaz.
+Open the address printed by Vite including `/agencyflow-interactive-demo/`. For development use `npm.cmd run dev`. The check runs strict type checking, ESLint, Prettier, Vitest and the build. [Local QA](docs/RELEASE.md) records 141 passing tests and Chrome and Edge checks at six widths. These are local results, not evidence of public deployment or WCAG certification.
 
-## API Playground / Laboratorio de API
+[Architecture](docs/ARCHITECTURE.md) · [Parity and limits](docs/DOMAIN_PARITY.md) · [Browser tests](docs/QUALITY_GATES.md) · [Deployment](docs/PAGES.md)
 
-Use synthetic data only. Choose a lookup or storage failure before submitting a fresh valid lead. Restore the example to clear the fault, then submit twice for creation and replay. A replay skips storage. Compare malformed JSON (422) with invalid fields (400). History keeps the latest 50 attempts in this tab. Confirm reset to clear records, history, editor and totals.
+## Rights / Derechos
 
-Usa solo datos sintéticos. Elige un fallo de consulta o almacenamiento con un prospecto nuevo. Restablece el ejemplo y ejecuta dos veces para crear y repetir. El historial permite filtrar y revisar las 50 solicitudes más recientes sin reenviarlas. Consulta los [límites locales](docs/adr/004-advanced-simulation.md).
+All rights in original AgencyFlow code are reserved by their respective holders. Public access does not grant a general license to reuse it. Rights under applicable law and the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) remain unaffected. Third-party dependencies and assets retain their own licenses.
 
-## Local setup
+Los titulares se reservan los derechos sobre el código original de AgencyFlow. El acceso público no concede una licencia general de reutilización. Se mantienen los derechos derivados de la ley y de las condiciones de GitHub. Las dependencias y los activos de terceros conservan sus propias licencias.
 
-Use Node 26.15.1 and npm 11.21.3. Run commands inside this repository. For a clean installation in PowerShell use `npm.cmd ci` with the committed lockfile. Run `npm.cmd audit` and `npm.cmd run check`.
-
-Use `npm.cmd run <script>` with these scripts.
-
-- `dev` and `preview` start local development and build preview servers only when authorized.
-- `typecheck` checks strict TypeScript. `lint` rejects warnings.
-- `format` writes formatting. `format:check` checks without writing.
-- `test` starts Vitest. `test:run` runs once with one worker.
-- `build` checks types and creates dist. `check` runs the required checks in order.
-
-Vite serves the static project under `/agencyflow-interactive-demo/`. Open that path on the local URL printed by Vite. A refresh starts a fresh session on Home. See [browser tests](docs/QUALITY_GATES.md) and [Phase 7 prerequisites](docs/RELEASE.md).
-
-## Distribution notices
-
-Keep [third-party notices](public/THIRD-PARTY-NOTICES.txt) and the three font licenses with the build. See [font sources](docs/REFINEMENT.md). These notices cover third-party materials. The repository contains no separate open-source license for AgencyFlow code.
-
-## Direct dependency versions
-
-- react and react-dom 19.3.1
-- @types/react 19.3.4 and @types/react-dom 19.3.0
-- typescript 5.9.3, vite 8.4.5 and vitest 5.1.2
-- eslint 10.17.0, @eslint/js 10.0.1, typescript-eslint 8.77.0 and eslint-plugin-react-hooks 7.1.1
-- prettier 3.10.3
-
-See [architecture](docs/ARCHITECTURE.md) and [decisions](docs/adr/001-foundation.md).
+[Third-party notices](public/THIRD-PARTY-NOTICES.txt) · [Font sources and licenses](docs/REFINEMENT.md)
