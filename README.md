@@ -1,10 +1,12 @@
 # AgencyFlow Interactive Demo
 
-**[Interactive demo · Public verification pending / Demostración pendiente de verificación pública](https://jhei08.github.io/agencyflow-interactive-demo/)**
+**[Interactive demo / Demostración interactiva](https://jhei08.github.io/agencyflow-interactive-demo/)**
 
 When enquiries arrive through different channels, a sales team needs to decide whom to contact first and avoid following up twice. AgencyFlow shows how a single enquiry becomes a validated, prioritized record. Start **Guided demo** to follow a synthetic example in about a minute.
 
 Cuando llegan consultas por distintos canales, el equipo necesita decidir a quién responder primero y evitar contactos duplicados. Abre **Demostración guiada** para seguir una solicitud ficticia desde la validación hasta la clasificación. Elige **ES** para ver el recorrido en español.
+
+[Watch the animated demo / Ver la demostración animada](https://youtu.be/o1-6I7-BwiA) · 90 s · Español · Narración generada por inteligencia artificial con Supertonic 3.
 
 ## Explore / Explorar
 

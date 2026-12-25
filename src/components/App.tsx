@@ -159,7 +159,7 @@ export function App() {
               <summary aria-label={c.resources}>•••</summary>
               <div>
                 <a
-                  href="https://youtu.be/rV6TRRlABXs"
+                  href="https://youtu.be/o1-6I7-BwiA"
                   target="_blank"
                   rel="noopener noreferrer"
                   title={c.external}
