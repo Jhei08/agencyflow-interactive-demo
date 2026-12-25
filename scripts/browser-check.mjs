@@ -318,7 +318,7 @@ try {
         .locator('.resources a')
         .evaluateAll((links) => links.map((a) => [a.href, a.target, a.rel])),
       [
-        ['https://youtu.be/rV6TRRlABXs', '_blank', 'noopener noreferrer'],
+        ['https://youtu.be/o1-6I7-BwiA', '_blank', 'noopener noreferrer'],
         ['https://github.com/Jhei08/agencyflow-lead-management', '_blank', 'noopener noreferrer'],
       ],
     );
