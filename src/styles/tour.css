@@ -1,0 +1,526 @@
+:root {
+  --micro: 150ms;
+  --normal: 240ms;
+  --entry: 330ms;
+  --flow-time: 470ms;
+  --score-time: 840ms;
+  --scene-time: 510ms;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --focus-ring: 3px solid var(--mint);
+  --radius: 14px;
+  --space: 12px;
+  --lift: 0 8px 24px #090c0b33;
+  --body-size: 1rem;
+  --icon-size: 20px;
+  --selected: #2a4035;
+}
+.launch,
+.tourBar,
+.transport,
+.choices,
+.steps,
+.letter small {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+.launch {
+  margin-top: 18px;
+  column-gap: 24px;
+}
+.launch a {
+  font-size: 0.94rem;
+}
+.startTour {
+  background: var(--mint);
+  color: var(--bg);
+  border-color: transparent;
+}
+.startTour:hover:not(:disabled) {
+  background: #bee7cf;
+}
+body:has(.tour[open]) {
+  overflow: hidden;
+}
+dialog.tour {
+  width: min(94vw, 1250px);
+  max-width: none;
+  max-height: 96dvh;
+  padding: clamp(14px, 2.6vw, 44px);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--lift);
+  font-size: var(--body-size);
+  overscroll-behavior: contain;
+}
+dialog.studio {
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(16px, 3vw, 60px) 5vw;
+}
+.tour[open] {
+  display: flex;
+  flex-direction: column;
+}
+.tour > * {
+  flex-shrink: 0;
+}
+.tourBar strong {
+  letter-spacing: -0.04em;
+  font-size: 1.3em;
+}
+.tourBar span,
+.pitch small,
+.letter small,
+.compare strong {
+  color: var(--mint);
+}
+.tourBar small {
+  margin-right: auto;
+  color: var(--soft);
+}
+.tourBar button,
+.steps button,
+.transport button:not(.startTour) {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--soft);
+}
+.tour button:hover:enabled {
+  border-color: var(--mint);
+}
+.tour button[aria-pressed='true'],
+.steps button[aria-current] {
+  background: var(--selected);
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.steps {
+  margin: clamp(14px, 3vh, 34px) 0;
+  gap: 6px;
+}
+.steps button {
+  flex: 1;
+  border-radius: 0;
+  border-width: 0 0 2px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px;
+}
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 4vw;
+  flex: 1 0 auto;
+  min-height: min(45vh, 460px);
+  padding-block: var(--space);
+}
+.pitch small,
+.letter small {
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.pitch h2 {
+  display: block;
+  line-height: 1.12;
+  font-size: clamp(2rem, 3.6vw, 3.6rem);
+  letter-spacing: -0.038em;
+  margin: 18px 0;
+  text-wrap: balance;
+}
+.pitch p {
+  color: var(--soft);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.6;
+}
+.evidence {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.evidence .visuals {
+  display: block;
+}
+.evidence .workflow {
+  margin-top: var(--space);
+}
+.evidence .score,
+.letter,
+.compare {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--pad);
+}
+.letter {
+  padding: clamp(20px, 3vw, 50px);
+  border-left: 4px solid var(--mint);
+}
+.letter h3,
+.compare h3 {
+  margin: 18px 0 0;
+  letter-spacing: -0.03em;
+  font-size: 1.55em;
+}
+.letter span,
+.compare small,
+.transport small {
+  color: var(--soft);
+}
+.letter blockquote {
+  margin: 24px 0;
+  font-size: 1.35em;
+}
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+  white-space: pre-wrap;
+}
+.evidence pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.transport {
+  margin-top: 22px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.transport small {
+  margin-left: auto;
+}
+.transport select {
+  width: auto;
+}
+.srTour {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (min-width: 1400px) {
+  .studio {
+    font-size: 1.2rem;
+  }
+  .studio .pitch h2 {
+    font-size: clamp(3rem, 4vw, 5rem);
+  }
+  .studio .pitch p {
+    font-size: 1.5rem;
+  }
+  .studio .scoreBody {
+    grid-template-columns: 200px 1fr;
+    gap: 12px 36px;
+  }
+  .studio .dial {
+    width: 160px;
+  }
+  .studio .dial strong {
+    font-size: 2.8rem;
+  }
+  .studio .factors div {
+    font-size: 1.1rem;
+    padding: 14px 0;
+  }
+  .studio .score,
+  .studio .compare,
+  .studio .letter {
+    padding: clamp(28px, 3vw, 56px);
+  }
+  .studio .flow li {
+    font-size: 1.05rem;
+    min-height: 92px;
+  }
+  .studio .flow small,
+  .studio .workflow > small {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 960px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space);
+  }
+  .tourBar small {
+    flex: 1 0 45%;
+  }
+  .tour button {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+  .transport small {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  dialog.tour {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    padding: 14px;
+  }
+  .tourBar,
+  .transport,
+  .choices {
+    gap: 6px;
+  }
+  .tourBar button,
+  .transport button,
+  .choices button {
+    flex: auto;
+  }
+  .compare {
+    gap: 10px;
+    padding: 12px;
+    font-size: 0.93rem;
+  }
+  .transport {
+    position: sticky;
+    bottom: -14px;
+    padding: 10px 0 14px;
+    background: var(--bg);
+    z-index: 2;
+  }
+
+  .launch {
+    gap: 8px 18px;
+  }
+  .launch > .startTour {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story {
+    animation: enter var(--scene-time) var(--ease) backwards;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+.launch .motionControl {
+  margin-left: auto;
+}
+.motionControl {
+  font-size: 0.88rem;
+  background: transparent;
+  color: var(--soft);
+}
+.stageButton {
+  transition: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: inherit;
+}
+.stageButton[aria-expanded='true'] {
+  border-color: var(--mint);
+}
+.stageButton:focus-visible,
+.tour button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+.stageInfo {
+  margin-top: var(--space);
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.stageInfo p {
+  margin: var(--space) 0;
+}
+.stageInfo pre {
+  white-space: pre-wrap;
+  max-height: 14rem;
+}
+.flow .skipped .node {
+  background: transparent;
+  color: var(--muted);
+}
+.flow li:has(+ .skipped)::after {
+  background: var(--muted);
+}
+.result [data-code='200'] {
+  color: var(--blue);
+}
+.result [data-code='409'] {
+  color: var(--gold);
+}
+.result [data-code='500'] {
+  border-color: var(--red);
+}
+tbody tr:is(:hover, :focus-within) {
+  background: var(--raised);
+}
+@media (prefers-reduced-motion: no-preference) {
+  main[data-motion='true'] .flow :is(li.completed, li.failed)::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 2px solid var(--tone);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: visit var(--flow-time) var(--ease);
+    animation-delay: calc(var(--step) * var(--flow-time));
+  }
+  @keyframes visit {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    35%,
+    60% {
+      opacity: 1;
+    }
+  }
+  .tour [data-scored='true'] .dial circle + circle {
+    animation: fillScore var(--score-time) var(--ease) both;
+  }
+  @keyframes fillScore {
+    from {
+      stroke-dashoffset: 100;
+    }
+  }
+  .tour [data-scored='true'] :is(.factors div, .dial strong, .pill),
+  .result > div,
+  .records .stageInfo,
+  .inspector pre,
+  .compare {
+    animation: enter var(--entry) var(--ease) both;
+  }
+  .tour [data-scored='true'] .factors div:nth-child(2) {
+    animation-delay: var(--micro);
+  }
+  .tour [data-scored='true'] .factors div:nth-child(3) {
+    animation-delay: 300ms;
+  }
+  .tour [data-scored='true'] .factors div:nth-child(4) {
+    animation-delay: 450ms;
+  }
+  .tour [data-scored='true'] .dial strong {
+    animation-delay: 540ms;
+  }
+  .tour [data-scored='true'] .pill {
+    animation-delay: 680ms;
+  }
+  button:active:not(:disabled, .stageButton) {
+    transform: translateY(1px);
+  }
+}
+main[data-motion='false'] *,
+main[data-motion='false'] *::before,
+main[data-motion='false'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motionControl {
+    display: none;
+  }
+}
+
+.tour .motionControl {
+  margin-left: 0;
+}
+@media (max-width: 600px) {
+  .transport {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 5px;
+  }
+  .transport button:first-of-type {
+    grid-column: 1;
+  }
+  .transport button:nth-of-type(2) {
+    grid-column: 2/-1;
+  }
+  .transport button:last-of-type {
+    font-size: 0.82rem;
+    padding: 4px;
+  }
+  .transport select {
+    padding-inline: 4px;
+    max-width: 70px;
+  }
+  .transport button:last-of-type svg {
+    display: none;
+  }
+  .tourBar small {
+    font-size: 0.8rem;
+  }
+}
+
+.compactNotice {
+  display: none;
+}
+.records button[aria-pressed='true'] {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.stageButton:focus-visible {
+  outline-offset: 2px;
+}
+.node svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+@media (max-width: 600px) {
+  .transport .compactNotice {
+    display: block;
+    grid-column: 1/-1;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .tour {
+    scroll-padding-bottom: 160px;
+  }
+}
+@media (max-width: 420px) {
+  .normalize {
+    grid-template-columns: 1fr;
+  }
+  .normalize b:nth-child(2) {
+    grid-row: 4;
+  }
+  .normalize span:nth-child(5) {
+    grid-row: 3;
+  }
+}
+
+.tourBar button:not([aria-pressed='true']),
+.transport button:not(.startTour) {
+  border-color: transparent;
+}
+.tourBar button:hover:enabled,
+.transport button:hover:enabled {
+  background: var(--raised);
+  color: var(--ink);
+}
+.tour .steps button[aria-current] {
+  background: transparent;
+}
+.pitch p {
+  max-width: 44ch;
+}
+@media (max-width: 600px) {
+  .tour .transport button {
+    min-height: 44px;
+  }
+  .tourBar small {
+    line-height: 1.4;
+  }
+}

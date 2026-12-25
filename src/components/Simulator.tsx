@@ -101,7 +101,7 @@ export function Simulator({
               <Icon name="replays" />
             </button>
           </div>
-          <p aria-live="polite">
+          <p key={scenario} aria-live="polite">
             {locked && <b>{prepared ? c.second : c.first} </b>}
             {state.edited ? c.custom : c[`${scenario}Help`]}
           </p>

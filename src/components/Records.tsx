@@ -5,10 +5,12 @@ import type { View } from './Simulator';
 import { Icon } from './Icon';
 
 export function Records({ state, c, locale }: View & { locale: Locale }) {
+  const [selected, select] = useState<string>();
   const [filter, setFilter] = useState('all');
   const [sort, setSort] = useState('newest');
   const rows = state.records.filter((row) => filter === 'all' || row.priority === filter).reverse();
   if (sort === 'highest') rows.sort((a, b) => b.score - a.score);
+  const record = rows.find((r) => r.lead_id === selected);
   return (
     <section className="panel records" id="records" tabIndex={-1}>
       <div className="panelHeading">
@@ -59,7 +61,14 @@ export function Records({ state, c, locale }: View & { locale: Locale }) {
             <tbody>
               {rows.map((r) => (
                 <tr key={r.lead_id}>
-                  <td>{r.name}</td>
+                  <td>
+                    <button
+                      aria-pressed={record === r}
+                      onClick={() => select(record === r ? undefined : r.lead_id)}
+                    >
+                      {r.name}
+                    </button>
+                  </td>
                   <td>{r.company || '—'}</td>
                   <td>{display(r.service, c)}</td>
                   <td>{r.score}</td>
@@ -81,6 +90,17 @@ export function Records({ state, c, locale }: View & { locale: Locale }) {
         </div>
       ) : (
         <p role="status">{state.records.length ? c.filtered : c.empty}</p>
+      )}
+      {record && (
+        <div className="stageInfo" role="status">
+          <h3>
+            {record.name} · {record.email}
+          </h3>
+          <span>
+            {record.company} · {record.service} · {c[record.priority]}
+          </span>
+          <blockquote>{record.message}</blockquote>
+        </div>
       )}
     </section>
   );

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Separate Home, Simulator and Lab while preserving session state. Simplify workflow motion, soften the palette, self-host Latin typefaces and add Chrome profiling.
+
+- Add an isolated five-scene guided demo, presentation layout, optional playback and keyboard navigation.
+- Animate recorded stages and score factors, expose stage and record details and extend the isolated browser check to six widths.
+
+- Add the bilingual JSON playground, controlled store failures, simulated HTTP 422 and a 50-entry session history.
+
+## 0.3.0
+
 - Connect the bilingual simulator to the v0.3 engine with seven synthetic scenarios, guarded session processing and real counters.
 - Add a responsive workflow diagram, scoring rules, JSON inspector, sortable records and confirmed reset.
 - Add 14 local regressions and an optional isolated browser check for five widths.

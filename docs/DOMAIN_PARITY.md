@@ -14,7 +14,7 @@ Read-only references: AgencyFlow_Lead_Management_v0.3.json and the portfolio wor
 | D12, D13                        | Null distinct from zero, formula-like strings remain literal in memory                                       | simulation.test.ts                                           |
 | D17, D18                        | Simulated rejected reads and writes, no retry, safe 500                                                      | simulation.test.ts                                           |
 | Session                         | Detached snapshots and inputs, reset, unchanged rows on rejection                                            | simulation.test.ts                                           |
-| D10                             | Raw malformed JSON rejected before original workflow                                                         | Outside parsed-body API                                      |
+| D10                             | Raw malformed JSON rejected before original workflow                                                         | advanced.test.ts (422 before simulateLead)                   |
 | D14–D16                         | Concurrent writes, lost rows and uniqueness                                                                  | No production guarantee or reproduction of races             |
 
 La API recibe un objeto de solicitud con body desconocido. Una cadena como body es una entrada inválida (400). El rechazo 422 del analizador HTTP original no corresponde a esta capa. No se verificaron tipos de celdas, confirmaciones perdidas ni comportamiento de Google Sheets. No se midió cobertura porcentual.
