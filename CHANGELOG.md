@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Correct project-relative asset paths, include distribution notices and verify page reloads and external link attributes under the Pages path.
+
+## 0.4.0
+
 - Separate Home, Simulator and Lab while preserving session state. Simplify workflow motion, soften the palette, self-host Latin typefaces and add Chrome profiling.
 
 - Add an isolated five-scene guided demo, presentation layout, optional playback and keyboard navigation.

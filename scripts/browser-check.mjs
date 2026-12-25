@@ -9,7 +9,11 @@ const requireTool = createRequire(
   new globalThis.URL('../.npm-cache/browser/package.json', import.meta.url),
 );
 const { chromium } = requireTool('playwright');
-const out = 'test-results/experience';
+const channel = env.AGENCYFLOW_BROWSER || 'chrome';
+assert(['chrome', 'msedge'].includes(channel));
+const out = 'test-results/release-' + channel;
+const base = '/agencyflow-interactive-demo/';
+const site = 'https://agencyflow.test' + base;
 await mkdir(out, { recursive: true });
 const assets = new Map([['/', await readFile('dist/index.html')]]);
 for (const file of await readdir('dist/assets')) {
@@ -21,8 +25,6 @@ for (const font of ['InterVariable', 'ManropeVariable', 'JetBrainsMono-Regular']
   const file = '/fonts/' + font + '.woff2';
   assets.set(file, await readFile('dist' + file));
 }
-const channel = env.AGENCYFLOW_BROWSER || 'chrome';
-assert(['chrome', 'msedge'].includes(channel));
 const browser = await chromium.launch({ channel, headless: true, chromiumSandbox: true });
 try {
   for (const width of env.PROFILE ? [1440] : [1440, 1920, 320, 375, 768, 1024]) {
@@ -38,9 +40,11 @@ try {
     await page.route('**/*', (route) => {
       const req = route.request();
       const url = new globalThis.URL(req.url());
-      const body = assets.get(url.pathname);
+      const path = url.pathname.slice(base.length - 1);
+      const body = assets.get(path);
       if (
         url.origin !== 'https://agencyflow.test' ||
+        !url.pathname.startsWith(base) ||
         req.method() !== 'GET' ||
         !body ||
         url.search
@@ -48,7 +52,7 @@ try {
         failures.push('Unexpected request: ' + url.origin + url.pathname);
         return route.abort();
       }
-      requested.add(url.pathname);
+      requested.add(path);
       return route.fulfill({
         body,
         contentType: url.pathname.endsWith('.woff2')
@@ -60,7 +64,7 @@ try {
               : 'text/html; charset=utf-8',
       });
     });
-    await page.goto('https://agencyflow.test/');
+    await page.goto(site);
     const scenario = page.locator('#scenario');
     const go = async (name) => {
       await page.locator('[data-space="' + name + '"]').click();
@@ -300,6 +304,24 @@ try {
         [],
       );
     }
+    // Reload with live session data and prove the static entry point clears it.
+    await page.locator('#scenario').selectOption('qualified');
+    await page.locator('#simulator .primary').click();
+    await page.locator('.result code').waitFor();
+    assert.equal((await stats())[0], '1');
+    await page.reload();
+    await page.locator('.hero').waitFor();
+    assert.equal(page.url(), site);
+    assert.deepEqual(await stats(), ['0', '0', '0', '0', '0', '0']);
+    assert.deepEqual(
+      await page
+        .locator('.resources a')
+        .evaluateAll((links) => links.map((a) => [a.href, a.target, a.rel])),
+      [
+        ['https://youtu.be/rV6TRRlABXs', '_blank', 'noopener noreferrer'],
+        ['https://github.com/Jhei08/agencyflow-lead-management', '_blank', 'noopener noreferrer'],
+      ],
+    );
     assert.deepEqual(requested, new Set(assets.keys()));
     assert.deepEqual(failures, []);
     globalThis.console.log(width + 'px passed, ' + channel + ', assets ' + requested.size);
