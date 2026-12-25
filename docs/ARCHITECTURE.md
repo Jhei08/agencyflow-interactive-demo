@@ -33,3 +33,7 @@ TourLauncher keeps the workspace mounted. Studio owns the native dialog and full
 ## Increment 5.3
 
 App owns a local space selection without routes. Simulator and Lab share a session and remain mounted under hidden containers so filters, drafts and selection survive navigation. The browser cancels CSS playback when the workflow becomes hidden. A request count captured on entry suppresses stale playback until the next submission. Reset clears that count. Home mounts the independent guided tour on demand. See [performance evidence](REFINEMENT.md).
+
+## Static distribution
+
+Vite uses the fixed project base `/agencyflow-interactive-demo/` for HTML assets and CSS font URLs. Distribute the contents of `dist/` together, including notices. No API host, server routes or SPA fallback are required. Reloading the document creates a new in-memory session. See [release evidence](RELEASE.md).

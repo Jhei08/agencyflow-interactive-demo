@@ -2,19 +2,26 @@
 
 For the original interactive workspace see [Phase 4 checks](PHASE4.md). The earlier browser and remote evidence below belongs to prior versions.
 
-## Increment 5.3 browser review
+## Release browser review
 
-Use the existing isolated Playwright installation in .npm-cache/browser and installed Chrome. The script routes requests to the compiled HTML, CSS, JavaScript and local WOFF2 files in memory and rejects other requests. Run from the repository in PowerShell.
+Use the existing isolated Playwright installation in .npm-cache/browser and installed Chrome. For the isolated installation command see [Phase 4](PHASE4.md). The script routes requests to the compiled HTML, CSS, JavaScript and local WOFF2 files in memory and rejects other requests. Run from the repository in PowerShell.
 
 ```powershell
 npm.cmd run check
 if ($LASTEXITCODE) { throw 'Local check failed' }
 node scripts/browser-check.mjs
 if ($LASTEXITCODE) { throw 'Browser check failed' }
-Get-ChildItem test-results/experience/*-scene-*.png
+$env:AGENCYFLOW_BROWSER = 'msedge'
+try {
+    node scripts/browser-check.mjs
+    if ($LASTEXITCODE) { throw 'Edge check failed' }
+} finally {
+    Remove-Item Env:AGENCYFLOW_BROWSER
+}
+Get-ChildItem test-results/release-* -Filter '*-scene-*.png'
 ```
 
-See [the workflow profile](REFINEMENT.md) for the separate measurement command. The browser check also covers keyboard menu access, restoring drafts, HTTP 422, simulated storage failure and cancellation on space changes and reset. Scene captures use zero-based indices 0–4. Local headless Chrome passed 320, 375, 768, 1024, 1440 and 1920 px. The script checks dialog overflow, navigation, reset, validation, conflict, scoring details, Escape, restored focus and workspace regressions. It checks reduced motion, playback and motion suppression at 1440 and fullscreen entry and exit at 1920 × 1080. Inspect captures for typography and visual hierarchy. They use reduced motion and cannot establish animation quality alone.
+See [the workflow profile](REFINEMENT.md) for the separate measurement command. The browser check also covers keyboard menu access, restoring drafts, HTTP 422, simulated storage failure and cancellation on space changes and reset. Scene captures use zero-based indices 0–4. Local headless Chrome and Edge passed 320, 375, 768, 1024, 1440 and 1920 px. The script checks dialog overflow, navigation, reset, validation, conflict, scoring details, Escape, restored focus and workspace regressions. It checks reduced motion, playback and motion suppression at 1440 and fullscreen entry and exit at 1920 × 1080. Inspect captures for typography and visual hierarchy. They use reduced motion and cannot establish animation quality alone.
 
 Estas pruebas no certifican conformidad WCAG ni sustituyen la revisión con lectores de pantalla, dispositivos físicos y otros navegadores.
 
@@ -28,7 +35,7 @@ Run npm ci with a reviewed lockfile, then npm run check. Each step stops on fail
 4. Vitest unit and static rendering tests
 5. Vite build after type checking
 
-Inspect dist for the entry HTML and local CSS and JavaScript only. Record sizes, review npm audit and scan all staged files for secrets before push. No forced fixes.
+Inspect dist for HTML, local CSS, JavaScript, WOFF2 files and license notices. See [release evidence](RELEASE.md). Record sizes, review npm audit and scan all staged files for secrets before push. No forced fixes.
 
 CI uses a read-only job and a ten-minute timeout. Leave FREE_CI_CONFIRMED unset until included minutes and a hard spending limit preventing charges are verified. A skipped job is not a pass.
 

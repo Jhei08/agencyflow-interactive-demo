@@ -1,5 +1,9 @@
 # AgencyFlow Interactive Demo
 
+AgencyFlow simulates sequential lead processing in a browser. It uses synthetic examples and temporary memory. It does not run n8n, sync a CRM or provide production concurrency guarantees.
+
+Esta demostración reproduce el flujo comercial con datos sintéticos. No ejecuta el workflow original ni guarda registros fuera de la sesión. Usa solo ejemplos ficticios, también en el editor JSON.
+
 Start **Guided demo** for a five-scene walkthrough. Choose **Presentation** for a wider stage. Use the arrows, numbered steps or Play. Escape leaves presentation, then closes the tour. The workspace keeps its own records. Choose **Simulator** for the form and records, or **Lab** for the JSON editor, inspector and history. The menu beside the language switch contains motion preferences and external links.
 
 Abre **Demostración guiada** para seguir una consulta comercial. En **Presentación**, usa las flechas, los números o **Reproducir**. Puedes pausar, ajustar la velocidad, omitir el movimiento y abrir el inspector. Escape sale de la presentación y después del recorrido. Reiniciar el recorrido conserva el espacio de trabajo. **Simulador** reúne el formulario, el flujo y los registros. **Laboratorio** contiene el editor JSON, el inspector y el historial.
@@ -10,7 +14,7 @@ See [performance and font provenance](docs/REFINEMENT.md), [presentation and mot
 
 Select **Qualified lead**, run the simulation and run it again. The first request creates one synthetic record. The second returns that record. Check the score factors, trace and HTTP response. Try **Key conflict** to compare two different requests under one key. Session counters start at zero.
 
-The bilingual UI calls the TypeScript engine in a secure browser context with Web Crypto. Use synthetic inputs only. The tab holds records temporarily. Reset or reload to clear them. No live workflow, customer system or spreadsheet is involved. External links open the original public portfolio or video on demand. See [verification and synchronization](docs/PHASE4.md).
+The bilingual UI calls the TypeScript engine in a secure browser context with Web Crypto. Use synthetic inputs only. The tab holds records temporarily. Reset or reload to clear them. No live workflow, customer system or spreadsheet is involved. External links open the original public portfolio or video on demand. See [release checks and known limitations](docs/RELEASE.md).
 
 ```ts
 import { simulateLead } from './src/application/simulateLead';
@@ -45,6 +49,12 @@ Use `npm.cmd run <script>` with these scripts.
 - `format` writes formatting. `format:check` checks without writing.
 - `test` starts Vitest. `test:run` runs once with one worker.
 - `build` checks types and creates dist. `check` runs the required checks in order.
+
+Vite serves the static project under `/agencyflow-interactive-demo/`. Open that path on the local URL printed by Vite. A refresh starts a fresh session on Home. See [browser tests](docs/QUALITY_GATES.md) and [Phase 7 prerequisites](docs/RELEASE.md).
+
+## Distribution notices
+
+Keep [third-party notices](public/THIRD-PARTY-NOTICES.txt) and the three font licenses with the build. See [font sources](docs/REFINEMENT.md). These notices cover third-party materials. The repository contains no separate open-source license for AgencyFlow code.
 
 ## Direct dependency versions
 
